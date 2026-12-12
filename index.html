@@ -1,1164 +1,427 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="YOU CREATES — Transform your imagination into cinematic AI videos.">
-<title>YOU CREATES | AI Video Studio</title>
+<meta name="description" content="YOU CREATES — Your Imagination. Your Creation. Create AI-powered cinematic videos from text.">
+<title>YOU CREATES — AI Video Creation Studio</title>
 
 <style>
-:root {
-  --bg: #090909;
-  --panel: #111111;
-  --panel2: #171717;
-  --panel3: #202020;
-  --border: #292929;
-  --text: #f5f5f5;
-  --muted: #929292;
-  --red: #ed3038;
-  --red2: #ff5259;
-  --green: #40cf91;
-  --radius: 16px;
-  --shadow: 0 15px 50px rgba(0,0,0,.35);
+:root{
+--bg:#080809;
+--surface:#111113;
+--surface2:#18181b;
+--surface3:#222226;
+--border:#29292e;
+--text:#f5f5f7;
+--muted:#99999f;
+--red:#ed303c;
+--red2:#ff525e;
+--green:#43ce91;
+--yellow:#edbd57;
+--radius:16px;
+--nav:74px;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:var(--bg);color:var(--text);min-height:100vh;
+line-height:1.6;overflow-x:hidden;
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
-  line-height: 1.6;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{
+outline:2px solid var(--red2);outline-offset:3px
 }
-
-button, input, textarea, select {
-  font: inherit;
-}
-
-button { cursor: pointer; }
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--red2);
-  outline-offset: 3px;
-}
-
-a { color: inherit; text-decoration: none; }
-
-::selection {
-  background: var(--red);
-  color: white;
-}
-
-/* SCROLLBAR */
-
-::-webkit-scrollbar { width: 7px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb {
-  background: #393939;
-  border-radius: 10px;
-}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:white}
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-thumb{background:#39393e;border-radius:10px}
+.container{width:min(1160px,90%);margin:auto}
+.muted{color:var(--muted)}
+.red{color:var(--red2)}
+.small{font-size:11px}
+.hidden{display:none!important}
 
 /* NAVIGATION */
 
-.navbar {
-  height: 76px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(9,9,9,.92);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255,255,255,.07);
+.navbar{
+height:var(--nav);position:sticky;top:0;z-index:100;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 6%;background:rgba(8,8,9,.94);
+backdrop-filter:blur(18px);border-bottom:1px solid var(--border)
+}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;
+font-weight:950;letter-spacing:-1px;white-space:nowrap}
+.logo-mark{
+width:35px;height:35px;background:var(--red);
+display:grid;place-items:center;border-radius:10px;color:white;
+font-size:19px;box-shadow:0 0 25px #ed303c40
+}
+.logo-name span{color:var(--red2)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links button{
+border:0;background:none;color:var(--muted);
+font-size:12px;font-weight:650;transition:.2s
+}
+.nav-links button:hover,.nav-links button.active{color:white}
+.nav-right{display:flex;gap:11px;align-items:center}
+.menu-toggle{display:none;background:none;color:white;border:0;font-size:25px}
+.btn{
+border:1px solid transparent;border-radius:10px;padding:12px 19px;
+font-size:12px;font-weight:800;display:inline-flex;
+align-items:center;justify-content:center;gap:9px;transition:.25s
+}
+.btn-primary{background:var(--red);color:white}
+.btn-primary:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 8px 25px #ed303c40}
+.btn-secondary{background:var(--surface3);border-color:var(--border);color:white}
+.btn-secondary:hover{border-color:#555}
+.btn-danger{background:#ed303c16;color:#ff747d;border-color:#ed303c40}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-sm{padding:8px 12px;font-size:11px}
+.nav-profile{
+width:36px;height:36px;border-radius:50%;border:1px solid #ed303c80;
+background:#ed303c20;color:#ff777e;font-weight:900
 }
 
-.logo {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: -1px;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
+/* PAGE ROUTING */
+
+.page{display:none;min-height:calc(100vh - var(--nav));animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section-label{
+color:var(--red2);font-size:10px;font-weight:850;letter-spacing:2px;
+text-transform:uppercase
+}
+.heading{font-size:clamp(29px,4vw,43px);font-weight:900;letter-spacing:-1.6px;line-height:1.2}
+.description{font-size:13px;color:var(--muted);max-width:600px;margin-top:12px}
+.page-heading{padding:45px 0 28px}
+.gradient-text{
+background:linear-gradient(100deg,#ff525e,#a90020);
+background-clip:text;-webkit-background-clip:text;color:transparent
 }
 
-.logo-symbol {
-  width: 33px;
-  height: 33px;
-  background: var(--red);
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  font-weight: 900;
-  color: white;
-  box-shadow: 0 0 25px rgba(237,48,56,.25);
+/* HERO */
+
+.hero{
+min-height:660px;position:relative;overflow:hidden;
+display:flex;align-items:center;
+background:radial-gradient(ellipse at 76% 48%,#8c101c32,transparent 40%),
+radial-gradient(ellipse at 15% 10%,#6c111b15,transparent 40%)
 }
-
-.logo span:last-child { color: var(--red); }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 29px;
+.hero:before{
+content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
+background-image:linear-gradient(#fff1 1px,transparent 1px),
+linear-gradient(90deg,#fff1 1px,transparent 1px);
+background-size:55px 55px
 }
-
-.nav-links button {
-  color: var(--muted);
-  background: none;
-  border: none;
-  font-size: 13px;
-  font-weight: 600;
-  transition: .2s;
+.hero-content{position:relative;z-index:2;padding:100px 0;max-width:740px}
+.hero-badge{
+display:inline-flex;align-items:center;gap:9px;padding:8px 13px;
+border:1px solid #ed303c50;background:#ed303c13;
+border-radius:30px;color:#ff858b;font-size:10px;
+letter-spacing:1.3px;font-weight:800;margin-bottom:28px
 }
-
-.nav-links button:hover,
-.nav-links button.active {
-  color: white;
+.dot{width:7px;height:7px;background:var(--red2);border-radius:50%;box-shadow:0 0 12px var(--red)}
+.hero h1{font-size:clamp(48px,7vw,83px);font-weight:950;line-height:1.04;letter-spacing:-5px}
+.hero-description{max-width:525px;color:#aaaab1;font-size:15px;line-height:1.9;margin:24px 0 30px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-buttons .btn{padding:15px 24px;font-size:13px}
+.hero-note{font-size:10px;color:#777;margin-top:24px}
+.hero-visual{
+position:absolute;right:4%;top:50%;transform:translateY(-50%);
+width:390px;height:390px;border:1px solid #ed303c28;border-radius:50%;
+display:grid;place-items:center
 }
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.orbit{position:absolute;inset:30px;border:1px dashed #ed303c55;border-radius:50%;animation:rotate 35s linear infinite}
+.orbit:after{content:"";position:absolute;right:8%;top:15%;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 20px var(--red)}
+.core{
+width:210px;height:210px;border-radius:50%;
+display:grid;place-items:center;
+background:radial-gradient(circle at 35% 25%,#672027,#160b0d 65%,#080809);
+border:1px solid #ed303c80;box-shadow:0 0 100px #ed303c35,inset 0 0 40px #ed303c30
 }
+.core span{font-size:75px;color:#ff505e;font-weight:950;text-shadow:0 0 30px #ed303c}
+@keyframes rotate{to{transform:rotate(360deg)}}
 
-.menu-toggle {
-  display: none;
-  color: white;
-  background: none;
-  border: 0;
-  font-size: 25px;
+/* COMMON SECTIONS */
+
+.section{padding:90px 0}
+.center{text-align:center}
+.center .description{margin-left:auto;margin-right:auto}
+.grid{display:grid;gap:17px}
+.feature-grid{grid-template-columns:repeat(3,1fr);margin-top:42px}
+.card{
+background:linear-gradient(145deg,#161619,#101012);
+border:1px solid var(--border);border-radius:var(--radius);
+padding:25px;transition:.25s
 }
-
-.btn {
-  border: none;
-  border-radius: 10px;
-  padding: 12px 21px;
-  font-size: 13px;
-  font-weight: 750;
-  transition: .25s;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+.card:hover{border-color:#ed303c70;transform:translateY(-4px)}
+.card-icon{
+width:45px;height:45px;border-radius:12px;
+display:grid;place-items:center;background:#ed303c18;
+color:#ff6c75;font-size:21px;margin-bottom:18px
 }
-
-.btn-primary {
-  background: var(--red);
-  color: white;
-  box-shadow: 0 5px 22px rgba(237,48,56,.18);
+.card h3{font-size:15px;margin-bottom:8px}
+.card p{font-size:12px;color:var(--muted);line-height:1.9}
+.steps-grid{grid-template-columns:repeat(3,1fr);margin-top:35px}
+.step-number{font-size:25px;color:var(--red);font-weight:900;margin-bottom:10px}
+.cta{
+padding:60px 25px;text-align:center;border-radius:20px;
+border:1px solid #ed303c35;
+background:radial-gradient(ellipse at 50% 100%,#ed303c35,transparent 75%),#171112
 }
+.cta h2{font-size:clamp(27px,4vw,39px);margin:10px 0}
+.cta p{font-size:12px;color:var(--muted);margin-bottom:22px}
 
-.btn-primary:hover {
-  background: var(--red2);
-  transform: translateY(-2px);
-  box-shadow: 0 9px 28px rgba(237,48,56,.3);
+/* PANELS AND INPUTS */
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:23px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.panel-head h2{font-size:16px;font-weight:850}
+.panel-subtitle{font-size:10px;color:var(--muted)}
+.label{display:block;font-size:11px;font-weight:800;margin-bottom:9px;color:#ddd}
+.field{margin-bottom:20px}
+textarea,input[type=text],input[type=email],input[type=password],select{
+width:100%;padding:13px 14px;background:#09090a;
+border:1px solid #303035;border-radius:10px;color:white;
+font-size:12px;outline:none;transition:.2s
 }
-
-.btn-secondary {
-  background: var(--panel3);
-  border: 1px solid var(--border);
-  color: white;
+textarea:focus,input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed303c15}
+textarea{min-height:160px;resize:vertical;line-height:1.8;padding-bottom:32px}
+textarea::placeholder,input::placeholder{color:#68686f}
+select{cursor:pointer;min-height:45px}
+select option{background:#171719}
+.textarea-wrap{position:relative}
+.char-count{position:absolute;bottom:10px;right:12px;font-size:10px;color:#777}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.example-prompts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.example-chip{
+border:1px solid var(--border);background:#1a1a1d;
+color:#aaa;border-radius:20px;padding:6px 10px;font-size:10px;transition:.2s
 }
-
-.btn-secondary:hover { background: #292929; }
-
-.btn-danger {
-  background: rgba(237,48,56,.12);
-  color: #ff777d;
-  border: 1px solid rgba(237,48,56,.25);
+.example-chip:hover{border-color:var(--red);color:white}
+.ratios{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.ratio{
+background:#0b0b0c;color:#aaa;border:1px solid #333;
+border-radius:10px;padding:12px 5px;display:flex;
+flex-direction:column;align-items:center;gap:7px
 }
-
-.btn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* PAGE SYSTEM */
-
-.page {
-  display: none;
-  min-height: calc(100vh - 76px);
-  animation: appear .35s ease;
-}
-
-.page.active { display: block; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(9px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.container {
-  width: min(1120px, 88%);
-  margin: auto;
-}
-
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--red2);
-  font-weight: 800;
-}
-
-.section-title {
-  font-size: clamp(29px,4vw,43px);
-  font-weight: 850;
-  letter-spacing: -1.7px;
-  line-height: 1.15;
-}
-
-.section-description {
-  color: var(--muted);
-  max-width: 600px;
-  font-size: 14px;
-  margin-top: 12px;
-}
-
-/* LANDING PAGE */
-
-.hero {
-  position: relative;
-  min-height: 660px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 75% 42%, rgba(177,22,31,.20), transparent 35%),
-    radial-gradient(ellipse at 12% 15%, rgba(85,23,27,.12), transparent 35%);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .14;
-  background-image:
-    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
-  background-size: 55px 55px;
-  mask-image: linear-gradient(to bottom,black,transparent);
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding: 100px 0;
-  max-width: 720px;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 14px;
-  background: rgba(237,48,56,.10);
-  border: 1px solid rgba(237,48,56,.25);
-  border-radius: 30px;
-  color: #ff858a;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 1px;
-  margin-bottom: 29px;
-}
-
-.live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--red2);
-  box-shadow: 0 0 10px var(--red);
-}
-
-.hero h1 {
-  font-size: clamp(48px,7.3vw,83px);
-  line-height: 1.03;
-  letter-spacing: -5px;
-  font-weight: 900;
-  max-width: 780px;
-}
-
-.gradient-text {
-  background: linear-gradient(100deg,#ff414a,#b90c1b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-description {
-  font-size: 16px;
-  color: #a2a2a2;
-  max-width: 510px;
-  margin: 25px 0 33px;
-  line-height: 1.9;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-}
-
-.hero-buttons .btn {
-  padding: 15px 25px;
-  font-size: 14px;
-}
-
-.hero-note {
-  color: #777;
-  font-size: 11px;
-  margin-top: 24px;
-}
-
-.hero-visual {
-  position: absolute;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 390px;
-  height: 390px;
-  border: 1px solid rgba(237,48,56,.14);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  opacity: .85;
-}
-
-.hero-orbit {
-  position: absolute;
-  inset: 36px;
-  border: 1px dashed rgba(237,48,56,.3);
-  border-radius: 50%;
-  animation: rotate 35s linear infinite;
-}
-
-.hero-orbit::after {
-  content: "";
-  position: absolute;
-  top: 15%;
-  right: 9%;
-  width: 11px;
-  height: 11px;
-  background: var(--red);
-  border-radius: 50%;
-  box-shadow: 0 0 20px var(--red);
-}
-
-@keyframes rotate { to { transform: rotate(360deg); } }
-
-.hero-core {
-  width: 205px;
-  height: 205px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%,#4b171c,#140c0d 60%,#090909);
-  border: 1px solid rgba(255,80,90,.4);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 100px rgba(237,48,56,.22),
-    inset 0 0 40px rgba(237,48,56,.15);
-}
-
-.hero-core span {
-  font-size: 65px;
-  font-weight: 900;
-  color: #ff5058;
-  text-shadow: 0 0 35px rgba(237,48,56,.65);
-}
-
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 45px;
-  margin-top: 75px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 22px;
-  font-weight: 850;
-}
-
-.stat span {
-  color: #858585;
-  font-size: 11px;
-}
-
-/* FEATURES */
-
-.features-section {
-  padding: 95px 0;
-  border-top: 1px solid var(--border);
-}
-
-.features-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.features-heading .section-description {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-}
-
-.feature-card {
-  background: linear-gradient(145deg,#151515,#101010);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 27px;
-  transition: .3s;
-}
-
-.feature-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(237,48,56,.4);
-}
-
-.feature-icon {
-  width: 47px;
-  height: 47px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: rgba(237,48,56,.12);
-  color: #ff5b62;
-  font-size: 22px;
-  margin-bottom: 23px;
-}
-
-.feature-card h3 {
-  font-size: 16px;
-  margin-bottom: 10px;
-}
-
-.feature-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.cta-section {
-  padding: 65px 30px;
-  margin: 20px auto 90px;
-  background: radial-gradient(ellipse at 50% 100%,rgba(237,48,56,.2),transparent 70%),#151010;
-  border: 1px solid rgba(237,48,56,.2);
-  border-radius: 22px;
-  text-align: center;
-}
-
-.cta-section h2 {
-  font-size: clamp(27px,4vw,40px);
-  margin-bottom: 12px;
-}
-
-.cta-section p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 24px;
-}
+.ratio.selected{border-color:var(--red);background:#ed303c15;color:white}
+.ratio-shape{width:25px;height:15px;border:2px solid currentColor;border-radius:3px}
+.ratio-shape.vertical{width:12px;height:23px}
+.ratio-shape.square{width:19px;height:19px}
+.ratio small{font-size:10px;font-weight:800}
 
 /* STUDIO */
 
-.studio-header {
-  padding: 46px 0 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 20px;
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:75px}
+.generate{width:100%;padding:16px;font-size:13px}
+.form-message{font-size:11px;color:var(--muted);margin-top:12px;min-height:20px}
+.form-message.error{color:#ff737c}
+.form-message.success{color:var(--green)}
+.preview{
+min-height:300px;background:#080809;border:1px dashed #38383e;
+border-radius:12px;display:grid;place-items:center;text-align:center;
+padding:30px;overflow:hidden
 }
-
-.studio-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  padding-bottom: 80px;
+.preview-symbol{
+width:60px;height:60px;border:1px solid #39393e;
+border-radius:17px;background:#18181a;display:grid;place-items:center;
+font-size:24px;color:var(--red2);margin:0 auto 15px
 }
+.preview h3{font-size:15px;margin-bottom:7px}
+.preview p{font-size:11px;color:var(--muted);max-width:270px}
+.preview-video{width:100%;max-height:460px;background:#000;display:none;border-radius:10px}
+.preview-video.visible{display:block}
+.preview-actions{display:none;gap:9px;flex-wrap:wrap;margin-top:13px}
+.preview-actions.visible{display:flex}
+.loader{width:38px;height:38px;border:3px solid #333;border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 17px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.info{border-top:1px solid var(--border);margin-top:18px;padding-top:13px}
+.info-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:11px}
+.info-row span:first-child{color:var(--muted)}
+.status{font-size:10px;color:#ff858b;background:#ed303c18;border-radius:20px;padding:4px 9px;font-weight:800}
 
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 25px;
-}
+/* DASHBOARD */
 
-.panel-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-
-.panel-heading h2 {
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.panel-subtitle {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.form-label {
-  display: block;
-  color: #dedede;
-  font-size: 12px;
-  font-weight: 750;
-  margin-bottom: 9px;
-}
-
-.field { margin-bottom: 21px; }
-
-.textarea-wrap {
-  position: relative;
-}
-
-textarea,
-select,
-input[type="text"] {
-  width: 100%;
-  background: #0b0b0b;
-  color: var(--text);
-  border: 1px solid #303030;
-  border-radius: 10px;
-  padding: 14px;
-  outline: none;
-  transition: .2s;
-}
-
-textarea:focus,
-select:focus,
-input:focus {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(237,48,56,.08);
-}
-
-textarea {
-  resize: vertical;
-  min-height: 155px;
-  line-height: 1.8;
-  font-size: 13px;
-}
-
-textarea::placeholder,
-input::placeholder { color: #606060; }
-
-.character-count {
-  position: absolute;
-  bottom: 11px;
-  right: 13px;
-  color: #777;
-  font-size: 10px;
-  background: #0b0b0b;
-  padding: 2px 5px;
-}
-
-.field-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-select {
-  cursor: pointer;
-  font-size: 12px;
-  min-height: 47px;
-}
-
-select option { background: #171717; }
-
-.aspect-options {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 9px;
-}
-
-.aspect-option {
-  background: #0c0c0c;
-  border: 1px solid #303030;
-  color: #aaa;
-  border-radius: 10px;
-  padding: 13px 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  transition: .2s;
-}
-
-.aspect-option:hover,
-.aspect-option.selected {
-  color: white;
-  border-color: var(--red);
-  background: rgba(237,48,56,.09);
-}
-
-.ratio-icon {
-  border: 2px solid currentColor;
-  border-radius: 3px;
-  width: 24px;
-  height: 14px;
-}
-
-.ratio-icon.vertical {
-  width: 12px;
-  height: 23px;
-}
-
-.ratio-icon.square {
-  width: 19px;
-  height: 19px;
-}
-
-.aspect-option small {
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.generate-btn {
-  width: 100%;
-  padding: 16px;
-  font-size: 14px;
-  margin-top: 3px;
-}
-
-.form-message {
-  min-height: 22px;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.form-message.error { color: #ff7278; }
-.form-message.success { color: var(--green); }
-
-/* PREVIEW */
-
-.preview-box {
-  background: #080808;
-  border: 1px dashed #393939;
-  border-radius: 12px;
-  min-height: 330px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.preview-empty {
-  padding: 35px 20px;
-  text-align: center;
-  max-width: 290px;
-}
-
-.preview-empty .preview-symbol {
-  width: 65px;
-  height: 65px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #383838;
-  background: #151515;
-  border-radius: 18px;
-  margin: 0 auto 20px;
-  font-size: 27px;
-  color: var(--red2);
-}
-
-.preview-empty h3 {
-  font-size: 16px;
-  margin-bottom: 9px;
-}
-
-.preview-empty p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.loader {
-  width: 40px;
-  height: 40px;
-  border: 3px solid #333;
-  border-top-color: var(--red);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-  margin: 0 auto 20px;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.preview-error { color: #ff777d; }
-
-.preview-video {
-  width: 100%;
-  display: none;
-  background: #000;
-  max-height: 470px;
-}
-
-.preview-video.visible { display: block; }
-
-.preview-actions {
-  display: none;
-  margin-top: 14px;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.preview-actions.visible { display: flex; }
-
-.preview-info {
-  border-top: 1px solid var(--border);
-  margin-top: 20px;
-  padding-top: 17px;
-}
-
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 10px 0;
-  font-size: 11px;
-}
-
-.info-row span:first-child { color: var(--muted); }
-.info-row span:last-child { color: #eee; text-align: right; }
-
-.status-pill {
-  padding: 4px 9px;
-  border-radius: 20px;
-  background: rgba(237,48,56,.12);
-  color: #ff858a;
-  font-size: 10px;
-  font-weight: 750;
-}
+.stats-grid{grid-template-columns:repeat(4,1fr);margin-bottom:24px}
+.stat-card{padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:13px}
+.stat-card span{font-size:11px;color:var(--muted)}
+.stat-card strong{display:block;font-size:28px;font-weight:900;margin-top:8px}
+.dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.quick-card{background:linear-gradient(130deg,#3a1016,#181012);border:1px solid #ed303c40;border-radius:15px;padding:25px}
+.quick-card h2{font-size:21px;margin:10px 0}
+.quick-card p{font-size:12px;color:#bbb;margin-bottom:19px}
+.project-list{display:grid;gap:11px}
+.project-row{background:#19191c;border:1px solid var(--border);border-radius:10px;padding:14px}
+.project-row strong{font-size:12px;display:block;overflow-wrap:anywhere}
+.project-row p{font-size:10px;color:var(--muted);margin-top:5px}
 
 /* HISTORY */
 
-.content-page {
-  padding: 65px 0 100px;
+.history-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.history-list{display:grid;gap:12px}
+.history-item{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:17px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.history-item h3{font-size:12px;overflow-wrap:anywhere}
+.history-item p{font-size:10px;color:var(--muted);margin-top:5px}
+.history-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.history-tags span{font-size:9px;color:#aaa;background:#252529;border-radius:5px;padding:4px 7px}
+.history-actions{display:flex;gap:7px}
+.icon-btn{width:35px;height:35px;border:1px solid #38383e;background:#202024;color:white;border-radius:9px}
+.icon-btn:hover{border-color:var(--red)}
+.empty{
+text-align:center;padding:55px 20px;border:1px dashed #3a3a3e;
+background:#101012;border-radius:14px
 }
+.empty-icon{font-size:30px;margin-bottom:12px}
+.empty h3{font-size:15px}
+.empty p{font-size:11px;color:var(--muted);margin:8px 0 17px}
 
-.page-top {
-  margin-bottom: 35px;
+/* ABOUT / HELP / PROFILE */
+
+.content-page{padding:60px 0 90px}
+.about-grid{grid-template-columns:1fr 1fr;margin-top:30px}
+.about-card{padding:27px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.about-card h3{font-size:15px;margin-bottom:10px}
+.about-card p{font-size:12px;color:var(--muted);line-height:1.9}
+.help-list{display:grid;gap:12px;margin-top:25px}
+.help-list details{background:var(--surface);border:1px solid var(--border);padding:18px;border-radius:11px}
+.help-list summary{font-size:12px;font-weight:800;cursor:pointer}
+.help-list p{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8}
+.profile-box{max-width:550px}
+.profile-avatar{width:70px;height:70px;background:#ed303c25;color:#ff7b82;border:1px solid #ed303c66;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:900;margin-bottom:20px}
+.settings-list{display:grid;gap:12px;max-width:760px}
+.settings-item{padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.settings-item h3{font-size:12px}
+.settings-item p{font-size:10px;color:var(--muted);margin-top:4px}
+.settings-item select{width:auto;min-width:115px}
+.toggle{width:42px;height:23px;position:relative;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:#444;border-radius:20px;cursor:pointer}
+.toggle-track:before{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;background:white;border-radius:50%;transition:.2s}
+.toggle input:checked+.toggle-track{background:var(--red)}
+.toggle input:checked+.toggle-track:before{transform:translateX(19px)}
+
+/* AUTH MODAL */
+
+.modal-backdrop{
+position:fixed;inset:0;z-index:200;background:#000c;
+display:none;place-items:center;padding:20px;backdrop-filter:blur(7px)
 }
-
-.history-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 22px;
+.modal-backdrop.open{display:grid}
+.modal{
+width:min(440px,100%);background:#141416;border:1px solid #38383e;
+border-radius:18px;padding:27px;position:relative;max-height:90vh;overflow:auto
 }
+.modal-close{position:absolute;right:17px;top:14px;background:none;border:0;color:#aaa;font-size:22px}
+.modal h2{font-size:22px;margin-bottom:7px}
+.modal p{font-size:11px;color:var(--muted);margin-bottom:20px}
+.auth-notice{background:#ed303c12;border:1px solid #ed303c40;border-radius:9px;padding:12px;color:#ff9ba1;font-size:10px;line-height:1.7;margin-bottom:18px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:20px}
+.auth-tabs button{flex:1;padding:9px;background:#222;color:#aaa;border:1px solid #333;border-radius:8px;font-size:11px}
+.auth-tabs button.active{border-color:var(--red);color:white}
+.auth-fields{display:grid;gap:13px}
+.auth-fields .btn{width:100%;margin-top:5px}
 
-.history-list {
-  display: grid;
-  gap: 13px;
+/* TOAST / FOOTER */
+
+.toast{
+position:fixed;right:22px;bottom:22px;z-index:300;
+background:#222226;border:1px solid #444;border-left:3px solid var(--red);
+padding:13px 17px;border-radius:10px;font-size:11px;
+max-width:min(350px,90%);opacity:0;transform:translateY(12px);
+pointer-events:none;transition:.25s
 }
-
-.history-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  padding: 19px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
+.toast.show{opacity:1;transform:none}
+footer{
+border-top:1px solid var(--border);padding:27px 6%;
+display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap
 }
-
-.history-item h3 {
-  font-size: 13px;
-  margin-bottom: 6px;
-  overflow-wrap: anywhere;
-}
-
-.history-item p {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.history-meta {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-
-.history-meta span {
-  font-size: 10px;
-  color: #aaa;
-  background: #222;
-  padding: 4px 8px;
-  border-radius: 5px;
-}
-
-.history-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.icon-button {
-  width: 37px;
-  height: 37px;
-  background: #202020;
-  border: 1px solid #333;
-  color: white;
-  border-radius: 9px;
-}
-
-.icon-button:hover {
-  background: rgba(237,48,56,.15);
-  border-color: var(--red);
-}
-
-.empty-state {
-  padding: 65px 20px;
-  text-align: center;
-  border: 1px dashed #383838;
-  border-radius: 14px;
-  background: #101010;
-}
-
-.empty-state .empty-icon {
-  font-size: 34px;
-  margin-bottom: 12px;
-}
-
-.empty-state h3 { font-size: 16px; }
-.empty-state p {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 8px 0 18px;
-}
-
-/* ABOUT */
-
-.about-hero {
-  text-align: center;
-  padding: 80px 0 50px;
-}
-
-.about-hero .section-description {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 18px;
-  margin: 35px 0 70px;
-}
-
-.about-card {
-  padding: 28px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  border-radius: 15px;
-}
-
-.about-card h3 { margin-bottom: 10px; }
-.about-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-/* SETTINGS */
-
-.settings-list {
-  display: grid;
-  gap: 14px;
-  max-width: 730px;
-}
-
-.settings-item {
-  padding: 22px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.settings-item h3 { font-size: 13px; }
-.settings-item p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.settings-item select {
-  width: auto;
-  min-width: 125px;
-}
-
-.toggle {
-  position: relative;
-  width: 43px;
-  height: 24px;
-  flex-shrink: 0;
-}
-
-.toggle input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.toggle-track {
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  background: #444;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.toggle-track::before {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  left: 3px;
-  top: 3px;
-  background: white;
-  border-radius: 50%;
-  transition: .2s;
-}
-
-.toggle input:checked + .toggle-track { background: var(--red); }
-.toggle input:checked + .toggle-track::before { transform: translateX(19px); }
-
-.preference-message {
-  color: var(--green);
-  font-size: 11px;
-  min-height: 20px;
-  margin-top: 12px;
+footer p{font-size:10px;color:var(--muted)}
+.footer-logo{font-weight:900;font-size:16px}
+.footer-logo span{color:var(--red2)}
+.compact-mode .panel,.compact-mode .card,.compact-mode .history-item{padding:15px}
+.reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{
+animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important
 }
 
 /* LIGHT THEME */
 
-body.light-theme {
-  --bg: #f4f4f5;
-  --panel: #ffffff;
-  --panel2: #eeeeee;
-  --panel3: #e9e9e9;
-  --border: #dedede;
-  --text: #181818;
-  --muted: #666;
+.light-theme{
+--bg:#f4f4f6;--surface:#fff;--surface2:#eeeef0;
+--surface3:#e8e8ec;--border:#dedee3;--text:#19191c;--muted:#68686f
 }
-
-body.light-theme .navbar { background: rgba(244,244,245,.94); }
-body.light-theme .nav-links button { color: #666; }
-body.light-theme .nav-links button.active,
-body.light-theme .nav-links button:hover { color: #111; }
-body.light-theme .feature-card,
-body.light-theme .panel,
-body.light-theme .history-item,
-body.light-theme .about-card,
-body.light-theme .settings-item { background: white; }
-body.light-theme textarea,
-body.light-theme select,
-body.light-theme input[type="text"],
-body.light-theme .preview-box {
-  background: #f7f7f7;
-  color: #181818;
-  border-color: #ddd;
-}
-body.light-theme .preview-box { color: #181818; }
-body.light-theme .preview-empty .preview-symbol { background: #eee; }
-body.light-theme .aspect-option,
-body.light-theme .icon-button { background: #eee; color: #333; }
-body.light-theme .hero { background: radial-gradient(ellipse at 75% 42%,rgba(237,48,56,.13),transparent 40%); }
-body.light-theme .hero-description { color: #666; }
-body.light-theme .cta-section { background: #fff0f0; }
-body.light-theme .hero-note { color: #777; }
-body.light-theme .hero-core { background: radial-gradient(circle,#f7dadd,#fff); }
-body.light-theme .history-meta span { background: #eee; color: #555; }
-body.light-theme .empty-state { background: #fff; }
-body.light-theme .feature-card p,
-body.light-theme .about-card p { color: #666; }
-body.light-theme .form-label { color: #333; }
-body.light-theme .character-count { background: #f7f7f7; }
-body.light-theme .settings-item p { color: #666; }
-body.light-theme .hero-stats .stat span { color: #777; }
-body.light-theme .hero::before { opacity: .06; }
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 30px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-footer p {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.footer-brand {
-  font-weight: 850;
-  font-size: 15px;
-}
-
-.footer-brand span { color: var(--red); }
-
-/* TOAST */
-
-.toast {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  max-width: min(360px,calc(100% - 40px));
-  background: #202020;
-  border: 1px solid #383838;
-  border-left: 3px solid var(--red);
-  color: white;
-  border-radius: 10px;
-  padding: 14px 18px;
-  font-size: 12px;
-  box-shadow: var(--shadow);
-  z-index: 300;
-  opacity: 0;
-  transform: translateY(15px);
-  pointer-events: none;
-  transition: .3s;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-body.compact-mode .panel,
-body.compact-mode .feature-card,
-body.compact-mode .history-item { padding: 17px; }
-
-body.reduce-motion *,
-body.reduce-motion *::before,
-body.reduce-motion *::after {
-  animation-duration: .01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: .01ms !important;
-  scroll-behavior: auto !important;
-}
+.light-theme .navbar{background:#f4f4f6f2}
+.light-theme .nav-links button{color:#666}
+.light-theme .nav-links button.active,.light-theme .nav-links button:hover{color:#111}
+.light-theme .card,.light-theme .panel,.light-theme .history-item,
+.light-theme .about-card,.light-theme .settings-item{background:white}
+.light-theme textarea,.light-theme input,.light-theme select{background:#f7f7f8;color:#18181a;border-color:#ddd}
+.light-theme .label{color:#333}
+.light-theme .ratio,.light-theme .example-chip,.light-theme .icon-btn{background:#eee;color:#333}
+.light-theme .history-tags span{background:#eee;color:#555}
+.light-theme .preview{background:#f7f7f8}
+.light-theme .hero-description{color:#666}
+.light-theme .hero{background:radial-gradient(ellipse at 75% 40%,#ed303c15,transparent 40%)}
+.light-theme .hero:before{opacity:.05}
+.light-theme .cta{background:#fff0f1}
+.light-theme .core{background:radial-gradient(circle,#f8d5d8,#fff)}
+.light-theme .project-row{background:#f5f5f6}
+.light-theme .empty{background:#fff}
+.light-theme .modal{background:white;color:#191919}
+.light-theme .modal-close{color:#555}
+.light-theme .auth-tabs button{background:#eee;color:#555}
+.light-theme .auth-tabs button.active{color:#111}
+.light-theme .menu-toggle{color:#111}
 
 /* RESPONSIVE */
 
-@media(max-width:950px) {
-  .hero-visual {
-    right: -120px;
-    opacity: .25;
-  }
-  .studio-layout { grid-template-columns: 1fr; }
+@media(max-width:980px){
+.hero-visual{right:-120px;opacity:.3}
+.studio-grid{grid-template-columns:1fr}
 }
-
-@media(max-width:760px) {
-  .navbar {
-    height: 67px;
-    padding: 0 6%;
-  }
-  .logo { font-size: 19px; }
-  .menu-toggle { display: block; }
-  .nav-actions .btn { display: none; }
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 67px;
-    left: 0;
-    width: 100%;
-    padding: 20px 6% 25px;
-    background: #111;
-    border-bottom: 1px solid #303030;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  body.light-theme .nav-links { background: white; }
-  .nav-links.open { display: flex; }
-  .nav-links button {
-    padding: 12px 0;
-    text-align: left;
-    border-bottom: 1px solid #252525;
-  }
-  .hero { min-height: 570px; }
-  .hero-content { padding: 80px 0; }
-  .hero h1 {
-    font-size: clamp(45px,12vw,67px);
-    letter-spacing: -3px;
-  }
-  .hero-visual {
-    width: 270px;
-    height: 270px;
-    right: -120px;
-    top: 45%;
-  }
-  .hero-core { width: 140px; height: 140px; }
-  .hero-core span { font-size: 45px; }
-  .hero-stats { gap: 25px; margin-top: 55px; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .features-section { padding: 70px 0; }
-  .container { width: 90%; }
-  .studio-header {
-    align-items: flex-start;
-    flex-direction: column;
-    padding-top: 35px;
-  }
-  .panel { padding: 19px; }
-  .content-page { padding-top: 45px; }
-  .about-grid { grid-template-columns: 1fr; }
-  .history-item { align-items: flex-start; }
-  footer { padding: 25px 6%; }
+@media(max-width:760px){
+:root{--nav:66px}
+.navbar{padding:0 5%}
+.menu-toggle{display:block}
+.nav-right>.btn{display:none}
+.nav-links{
+display:none;position:absolute;top:66px;left:0;width:100%;
+background:#121214;border-bottom:1px solid #333;
+padding:17px 6%;flex-direction:column;align-items:stretch;gap:0
 }
-
-@media(max-width:450px) {
-  .field-grid { grid-template-columns: 1fr; gap: 0; }
-  .hero-buttons { flex-direction: column; align-items: stretch; }
-  .hero-buttons .btn { width: 100%; }
-  .history-item { flex-direction: column; }
-  .history-actions { width: 100%; justify-content: flex-end; }
-  .settings-item { align-items: flex-start; }
-  .settings-item select { min-width: 100px; }
-  .history-toolbar { align-items: flex-start; flex-direction: column; }
+.light-theme .nav-links{background:white}
+.nav-links.open{display:flex}
+.nav-links button{text-align:left;padding:12px 0;border-bottom:1px solid #29292d}
+.hero{min-height:590px}
+.hero-content{padding:80px 0}
+.hero h1{font-size:clamp(45px,11vw,67px);letter-spacing:-3px}
+.hero-visual{right:-150px;width:290px;height:290px;opacity:.22}
+.core{width:150px;height:150px}
+.core span{font-size:48px}
+.feature-grid,.steps-grid{grid-template-columns:1fr}
+.stats-grid{grid-template-columns:1fr 1fr}
+.dashboard-grid{grid-template-columns:1fr}
+.about-grid{grid-template-columns:1fr}
+.content-page{padding-top:40px}
 }
-
+@media(max-width:460px){
+.hero-buttons{flex-direction:column;align-items:stretch}
+.hero-buttons .btn{width:100%}
+.field-grid{grid-template-columns:1fr;gap:0}
+.history-item{align-items:flex-start;flex-direction:column}
+.history-actions{align-self:flex-end}
+.stats-grid{gap:9px}
+.stat-card strong{font-size:23px}
+.settings-item{align-items:flex-start}
+.history-toolbar{align-items:flex-start;flex-direction:column}
+footer{padding:24px 5%}
+}
 </style>
 </head>
 
@@ -1167,632 +430,488 @@ body.reduce-motion *::after {
 <!-- NAVIGATION -->
 
 <header class="navbar">
-  <a href="#" class="logo" onclick="navigate('home');return false;" aria-label="YOU CREATES home">
-    <span class="logo-symbol">Y</span>
-    <span>YOU <span>CREATES</span></span>
-  </a>
+<a href="#" class="logo" onclick="navigate('home');return false">
+<span class="logo-mark">Y</span>
+<span class="logo-name">YOU <span>CREATES</span></span>
+</a>
 
-  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-    <button class="active" data-page="home" onclick="navigate('home')">Home</button>
-    <button data-page="studio" onclick="navigate('studio')">AI Studio</button>
-    <button data-page="history" onclick="navigate('history')">My Creations</button>
-    <button data-page="about" onclick="navigate('about')">About</button>
-    <button data-page="settings" onclick="navigate('settings')">Settings</button>
-  </nav>
+<nav class="nav-links" id="navLinks" aria-label="Main navigation">
+<button class="active" data-page="home" onclick="navigate('home')">Home</button>
+<button data-page="dashboard" onclick="navigate('dashboard')">Dashboard</button>
+<button data-page="studio" onclick="navigate('studio')">AI Studio</button>
+<button data-page="history" onclick="navigate('history')">My Creations</button>
+<button data-page="about" onclick="navigate('about')">About</button>
+<button data-page="help" onclick="navigate('help')">Help</button>
+</nav>
 
-  <div class="nav-actions">
-    <button class="btn btn-primary" onclick="navigate('studio')">Start Creating ↗</button>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  </div>
+<div class="nav-right">
+<button class="btn btn-secondary btn-sm" onclick="openAuth('login')">Sign In</button>
+<button class="btn btn-primary btn-sm" onclick="navigate('studio')">Create Video ↗</button>
+<button class="nav-profile" onclick="navigate('profile')" title="Profile" aria-label="Open profile">Y</button>
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+</div>
 </header>
 
 <main>
 
-<!-- HOME PAGE -->
+<!-- HOME -->
 
 <section class="page active" id="home">
 
-  <div class="hero">
-    <div class="container">
-      <div class="hero-content">
+<div class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="hero-badge"><span class="dot"></span> YOUR AI VIDEO CREATION WORKSPACE</div>
+<h1>Turn Your Imagination Into <span class="gradient-text">Videos.</span></h1>
+<p class="hero-description">
+Your Imagination. Your Creation. Transform written ideas into
+cinematic video projects with a powerful AI-assisted creative
+workspace. Describe your vision and prepare it for generation.
+</p>
+<div class="hero-buttons">
+<button class="btn btn-primary" onclick="navigate('studio')">Start Creating <span>→</span></button>
+<button class="btn btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Explore Features ↓</button>
+</div>
+<p class="hero-note">✦ Cinematic workflows · Multiple visual styles · Creative freedom</p>
+</div>
+</div>
+<div class="hero-visual" aria-hidden="true">
+<div class="orbit"></div>
+<div class="core"><span>Y</span></div>
+</div>
+</div>
 
-        <div class="hero-badge">
-          <span class="live-dot"></span>
-          YOUR IMAGINATION. YOUR CREATION.
-        </div>
+<section class="section" id="features">
+<div class="container">
+<div class="center">
+<span class="section-label">THE CREATIVE EXPERIENCE</span>
+<h2 class="heading" style="margin-top:12px">Everything You Need To Create.</h2>
+<p class="description">A thoughtfully designed environment for your AI video creation workflow.</p>
+</div>
 
-        <h1>
-          Turn Words Into
-          <span class="gradient-text">Cinematic</span>
-          Videos.
-        </h1>
+<div class="grid feature-grid">
+<article class="card"><div class="card-icon">✎</div><h3>Text To Video</h3><p>Describe scenes, characters, camera angles and environments through detailed prompts.</p></article>
+<article class="card"><div class="card-icon">◈</div><h3>Six Visual Styles</h3><p>Choose Cinematic, Anime, Realistic, Fantasy, 3D Animation or Documentary.</p></article>
+<article class="card"><div class="card-icon">▣</div><h3>Flexible Formats</h3><p>Prepare landscape, portrait and square videos with configurable durations and quality.</p></article>
+<article class="card"><div class="card-icon">▶</div><h3>Video Preview</h3><p>Watch actual video files returned by your configured AI generation backend.</p></article>
+<article class="card"><div class="card-icon">◷</div><h3>Project History</h3><p>Keep track of your prompts and generation requests in your browser.</p></article>
+<article class="card"><div class="card-icon">⚙</div><h3>Personal Workspace</h3><p>Customize your interface, profile preferences and creative environment.</p></article>
+</div>
+</div>
+</section>
 
-        <p class="hero-description">
-          Welcome to YOU CREATES. Transform your imagination into
-          extraordinary video concepts with an AI-powered creative
-          workspace. Describe your vision and prepare it for generation.
-        </p>
+<section class="section" style="padding-top:0">
+<div class="container">
+<div class="center">
+<span class="section-label">SIMPLE WORKFLOW</span>
+<h2 class="heading" style="margin-top:12px">How It Works</h2>
+</div>
+<div class="grid steps-grid">
+<div class="card"><div class="step-number">01</div><h3>Describe Your Vision</h3><p>Write a detailed text prompt describing your desired video.</p></div>
+<div class="card"><div class="step-number">02</div><h3>Customize Your Video</h3><p>Select style, aspect ratio, duration and video quality.</p></div>
+<div class="card"><div class="step-number">03</div><h3>Generate & Preview</h3><p>Submit to your connected AI backend and preview its real video output.</p></div>
+</div>
+</div>
+</section>
 
-        <div class="hero-buttons">
-          <button class="btn btn-primary" onclick="navigate('studio')">
-            Start Creating <span>→</span>
-          </button>
-          <button class="btn btn-secondary" onclick="navigate('about')">
-            Discover YOU CREATES
-          </button>
-        </div>
-
-        <p class="hero-note">
-          ✦ Creative tools · Multiple visual styles · Your creation history
-        </p>
-
-        <div class="hero-stats">
-          <div class="stat">
-            <strong>01</strong>
-            <span>Describe your idea</span>
-          </div>
-          <div class="stat">
-            <strong>02</strong>
-            <span>Configure your video</span>
-          </div>
-          <div class="stat">
-            <strong>03</strong>
-            <span>Connect AI generation</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hero-orbit"></div>
-      <div class="hero-core"><span>Y</span></div>
-    </div>
-  </div>
-
-  <section class="features-section">
-    <div class="container">
-
-      <div class="features-heading">
-        <span class="section-label">✦ WHY YOU CREATES</span>
-        <h2 class="section-title" style="margin-top:14px">
-          Everything Starts With An Idea.
-        </h2>
-        <p class="section-description">
-          A creative environment designed to help you prepare,
-          organize and manage your AI video projects.
-        </p>
-      </div>
-
-      <div class="feature-grid">
-
-        <article class="feature-card">
-          <div class="feature-icon">✎</div>
-          <h3>Text To Video Workflow</h3>
-          <p>
-            Write detailed descriptions of scenes, characters,
-            environments and camera movements.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">◈</div>
-          <h3>Multiple Visual Styles</h3>
-          <p>
-            Configure cinematic, anime, realistic, fantasy
-            and 3D animation styles for your creative projects.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">▣</div>
-          <h3>Flexible Video Settings</h3>
-          <p>
-            Choose aspect ratios, durations and quality
-            preferences before submitting a generation request.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">◷</div>
-          <h3>Creation History</h3>
-          <p>
-            Keep a record of your prompts and generation
-            requests directly in your browser.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">▶</div>
-          <h3>Video Preview</h3>
-          <p>
-            Preview real video files returned by your
-            connected generation backend.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">⚙</div>
-          <h3>Personalized Workspace</h3>
-          <p>
-            Configure your preferred appearance and interface
-            settings for a comfortable creative experience.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="container">
-    <section class="cta-section">
-      <span class="section-label">YOUR NEXT CREATION STARTS HERE</span>
-      <h2>Imagine It. Create It.</h2>
-      <p>Open your creative workspace and bring your next idea to life.</p>
-      <button class="btn btn-primary" onclick="navigate('studio')">
-        Open AI Studio →
-      </button>
-    </section>
-  </div>
+<div class="container" style="padding-bottom:85px">
+<div class="cta">
+<span class="section-label">YOUR NEXT CREATION STARTS HERE</span>
+<h2>Make Your Ideas Visible.</h2>
+<p>Enter the creative studio and start preparing your next video.</p>
+<button class="btn btn-primary" onclick="navigate('studio')">Open AI Studio →</button>
+</div>
+</div>
 
 </section>
 
-<!-- AI STUDIO -->
+<!-- DASHBOARD -->
+
+<section class="page" id="dashboard">
+<div class="container content-page">
+<div class="page-heading" style="padding-top:0">
+<span class="section-label">YOUR CREATIVE OVERVIEW</span>
+<h1 class="heading" style="margin-top:10px">Dashboard</h1>
+<p class="description">Manage your projects and continue creating.</p>
+</div>
+
+<div class="grid stats-grid">
+<div class="stat-card"><span>Total Requests</span><strong id="statTotal">0</strong></div>
+<div class="stat-card"><span>Completed Videos</span><strong id="statCompleted">0</strong></div>
+<div class="stat-card"><span>Failed Requests</span><strong id="statFailed">0</strong></div>
+<div class="stat-card"><span>Saved Projects</span><strong id="statSaved">0</strong></div>
+</div>
+
+<div class="dashboard-grid">
+<div class="quick-card">
+<span class="section-label">CREATIVE STUDIO</span>
+<h2>What Will You Create Today?</h2>
+<p>Turn your next idea into a structured AI video generation request.</p>
+<button class="btn btn-primary" onclick="navigate('studio')">Start New Project →</button>
+</div>
+<div class="panel">
+<div class="panel-head"><h2>Recent Projects</h2><button class="btn btn-secondary btn-sm" onclick="navigate('history')">View All</button></div>
+<div id="dashboardRecent" class="project-list"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STUDIO -->
 
 <section class="page" id="studio">
+<div class="container">
+<div class="page-heading">
+<span class="section-label">✦ AI VIDEO WORKSPACE</span>
+<h1 class="heading" style="margin-top:10px">AI Studio</h1>
+<p class="description">Describe your video, customize the settings and submit your generation request.</p>
+</div>
 
-  <div class="container">
+<div class="studio-grid">
 
-    <div class="studio-header">
-      <div>
-        <span class="section-label">✦ CREATIVE WORKSPACE</span>
-        <h1 class="section-title" style="margin-top:9px">AI Studio</h1>
-        <p class="section-description">
-          Describe your vision. Configure your settings.
-          Submit your video generation request.
-        </p>
-      </div>
-      <span class="status-pill">STUDIO WORKSPACE</span>
-    </div>
+<div class="panel">
+<div class="panel-head"><h2>✎ Video Generator</h2><span class="panel-subtitle">01 / CONFIGURE</span></div>
 
-    <div class="studio-layout">
+<form id="generationForm">
+<div class="field">
+<label class="label" for="prompt">Your Video Prompt</label>
+<div class="textarea-wrap">
+<textarea id="prompt" maxlength="2000" required placeholder="Describe your video in detail. Example: A cinematic aerial shot of a futuristic city at sunset, glowing skyscrapers, flying vehicles, dramatic atmosphere and smooth camera movement..."></textarea>
+<span class="char-count" id="charCount">0 / 2000</span>
+</div>
+<div class="example-prompts">
+<button type="button" class="example-chip" data-prompt="A cinematic drone shot flying over a futuristic city at sunset with glowing skyscrapers and atmospheric lighting.">Futuristic City</button>
+<button type="button" class="example-chip" data-prompt="A magical fantasy forest with glowing flowers, floating particles, waterfalls and a mysterious ancient castle.">Fantasy Forest</button>
+<button type="button" class="example-chip" data-prompt="A realistic documentary-style shot of ocean waves crashing against dramatic cliffs at golden hour.">Ocean Documentary</button>
+</div>
+</div>
 
-      <!-- PROMPT EDITOR -->
+<div class="field">
+<label class="label" for="style">Visual Style</label>
+<select id="style">
+<option>Cinematic</option>
+<option>Anime</option>
+<option>Realistic</option>
+<option>Fantasy</option>
+<option>3D Animation</option>
+<option>Documentary</option>
+</select>
+</div>
 
-      <div class="panel">
+<div class="field">
+<label class="label">Aspect Ratio</label>
+<div class="ratios" id="ratioOptions">
+<button type="button" class="ratio selected" data-ratio="16:9" aria-pressed="true"><span class="ratio-shape"></span><small>16:9</small></button>
+<button type="button" class="ratio" data-ratio="9:16" aria-pressed="false"><span class="ratio-shape vertical"></span><small>9:16</small></button>
+<button type="button" class="ratio" data-ratio="1:1" aria-pressed="false"><span class="ratio-shape square"></span><small>1:1</small></button>
+</div>
+</div>
 
-        <div class="panel-heading">
-          <h2>✎ Create Your Video</h2>
-          <span class="panel-subtitle">01 / PROMPT</span>
-        </div>
+<div class="field-grid">
+<div class="field">
+<label class="label" for="duration">Duration</label>
+<select id="duration">
+<option value="5">5 Seconds</option>
+<option value="10" selected>10 Seconds</option>
+<option value="15">15 Seconds</option>
+</select>
+</div>
+<div class="field">
+<label class="label" for="quality">Quality</label>
+<select id="quality">
+<option value="Standard">Standard</option>
+<option value="HD" selected>HD</option>
+<option value="Full HD">Full HD</option>
+<option value="4K">4K</option>
+</select>
+</div>
+</div>
 
-        <form id="generationForm">
+<button type="submit" class="btn btn-primary generate" id="generateButton">✦ Generate Video</button>
+<button type="button" class="btn btn-secondary generate" style="margin-top:9px" onclick="cancelGeneration()" id="cancelButton" disabled>Cancel Request</button>
+<p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+</form>
+</div>
 
-          <div class="field">
-            <label class="form-label" for="prompt">
-              Describe Your Video
-            </label>
+<div class="panel">
+<div class="panel-head"><h2>▶ Video Preview</h2><span class="panel-subtitle">02 / OUTPUT</span></div>
 
-            <div class="textarea-wrap">
-              <textarea
-                id="prompt"
-                maxlength="2000"
-                required
-                placeholder="Example: A cinematic drone shot flying above a futuristic city at sunset, glowing skyscrapers, flying vehicles, atmospheric lighting, ultra-detailed visuals, smooth camera movement..."
-              ></textarea>
-              <span class="character-count" id="charCount">0 / 2000</span>
-            </div>
-          </div>
+<div class="preview" id="previewBox">
+<div>
+<div class="preview-symbol">▶</div>
+<h3>Your Video Appears Here</h3>
+<p>Connect an AI backend to receive and preview real generated videos.</p>
+</div>
+</div>
 
-          <div class="field">
-            <label class="form-label" for="style">Visual Style</label>
-            <select id="style">
-              <option value="Cinematic">Cinematic</option>
-              <option value="Anime">Anime</option>
-              <option value="Realistic">Realistic</option>
-              <option value="Fantasy">Fantasy</option>
-              <option value="3D Animation">3D Animation</option>
-            </select>
-          </div>
+<video class="preview-video" id="previewVideo" controls playsinline preload="metadata"></video>
 
-          <div class="field">
-            <label class="form-label">Aspect Ratio</label>
+<div class="preview-actions" id="previewActions">
+<button class="btn btn-primary btn-sm" onclick="downloadVideo()">↓ Download Video</button>
+<button class="btn btn-secondary btn-sm" onclick="resetPreview()">Clear Preview</button>
+</div>
 
-            <div class="aspect-options" id="aspectOptions">
+<div class="info">
+<div class="info-row"><span>Generation Status</span><span id="generationStatus">Waiting for prompt</span></div>
+<div class="info-row"><span>Visual Style</span><span id="infoStyle">Cinematic</span></div>
+<div class="info-row"><span>Aspect Ratio</span><span id="infoRatio">16:9</span></div>
+<div class="info-row"><span>Duration</span><span id="infoDuration">10 seconds</span></div>
+<div class="info-row"><span>Quality</span><span id="infoQuality">HD</span></div>
+</div>
+</div>
 
-              <button type="button" class="aspect-option selected"
-                data-ratio="16:9" aria-pressed="true">
-                <span class="ratio-icon"></span>
-                <small>16:9</small>
-              </button>
-
-              <button type="button" class="aspect-option"
-                data-ratio="9:16" aria-pressed="false">
-                <span class="ratio-icon vertical"></span>
-                <small>9:16</small>
-              </button>
-
-              <button type="button" class="aspect-option"
-                data-ratio="1:1" aria-pressed="false">
-                <span class="ratio-icon square"></span>
-                <small>1:1</small>
-              </button>
-
-            </div>
-          </div>
-
-          <div class="field-grid">
-
-            <div class="field">
-              <label class="form-label" for="duration">Duration</label>
-              <select id="duration">
-                <option value="5">5 seconds</option>
-                <option value="10" selected>10 seconds</option>
-                <option value="15">15 seconds</option>
-                <option value="30">30 seconds</option>
-                <option value="60">60 seconds</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label class="form-label" for="quality">Quality</label>
-              <select id="quality">
-                <option value="Standard">Standard</option>
-                <option value="HD" selected>HD</option>
-                <option value="Full HD">Full HD</option>
-                <option value="4K">4K</option>
-              </select>
-            </div>
-
-          </div>
-
-          <button type="submit" class="btn btn-primary generate-btn"
-            id="generateButton">
-            ✦ Generate Video
-          </button>
-
-          <div class="form-message" id="formMessage" role="status"
-            aria-live="polite"></div>
-
-        </form>
-
-      </div>
-
-      <!-- VIDEO PREVIEW -->
-
-      <div class="panel">
-
-        <div class="panel-heading">
-          <h2>▶ Video Preview</h2>
-          <span class="panel-subtitle">02 / OUTPUT</span>
-        </div>
-
-        <div class="preview-box" id="previewBox">
-
-          <div class="preview-empty" id="previewEmpty">
-            <div class="preview-symbol">▶</div>
-            <h3>Your Video Appears Here</h3>
-            <p>
-              Submit a prompt to begin. A connected backend
-              is required to generate actual AI videos.
-            </p>
-          </div>
-
-        </div>
-
-        <video class="preview-video" id="previewVideo"
-          controls playsinline preload="metadata">
-          Your browser does not support video playback.
-        </video>
-
-        <div class="preview-actions" id="previewActions">
-          <button class="btn btn-primary" id="downloadButton">
-            ↓ Download Video
-          </button>
-          <button class="btn btn-secondary" onclick="resetPreview()">
-            Clear Preview
-          </button>
-        </div>
-
-        <div class="preview-info">
-
-          <div class="info-row">
-            <span>Generation Status</span>
-            <span id="generationStatus">Waiting for prompt</span>
-          </div>
-
-          <div class="info-row">
-            <span>Selected Style</span>
-            <span id="infoStyle">Cinematic</span>
-          </div>
-
-          <div class="info-row">
-            <span>Aspect Ratio</span>
-            <span id="infoRatio">16:9</span>
-          </div>
-
-          <div class="info-row">
-            <span>Duration</span>
-            <span id="infoDuration">10 seconds</span>
-          </div>
-
-          <div class="info-row">
-            <span>Quality</span>
-            <span id="infoQuality">HD</span>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </div>
+</div>
+</div>
 </section>
 
-<!-- HISTORY PAGE -->
+<!-- HISTORY -->
 
 <section class="page" id="history">
-
-  <div class="container content-page">
-
-    <div class="page-top">
-      <span class="section-label">✦ YOUR WORKSPACE</span>
-      <h1 class="section-title" style="margin-top:10px">My Creations</h1>
-      <p class="section-description">
-        Your saved video prompts and generation requests.
-        History is stored locally in this browser.
-      </p>
-    </div>
-
-    <div class="history-toolbar">
-      <div>
-        <h3 style="font-size:14px">Recent Activity</h3>
-        <p class="panel-subtitle" id="historyCount">0 saved requests</p>
-      </div>
-
-      <button class="btn btn-danger" onclick="clearHistory()">
-        Clear History
-      </button>
-    </div>
-
-    <div class="history-list" id="historyList"></div>
-
-  </div>
+<div class="container content-page">
+<div class="page-heading" style="padding-top:0">
+<span class="section-label">YOUR PROJECT LIBRARY</span>
+<h1 class="heading" style="margin-top:10px">My Creations</h1>
+<p class="description">Your video prompts, requests and available video outputs.</p>
+</div>
+<div class="history-toolbar">
+<div><h3 style="font-size:14px">Generation History</h3><p class="muted small" id="historyCount">0 projects</p></div>
+<button class="btn btn-danger btn-sm" onclick="clearHistory()">Clear All</button>
+</div>
+<div class="history-list" id="historyList"></div>
+</div>
 </section>
 
-<!-- ABOUT PAGE -->
+<!-- ABOUT -->
 
 <section class="page" id="about">
-
-  <div class="container content-page">
-
-    <div class="about-hero">
-      <span class="section-label">✦ ABOUT OUR PLATFORM</span>
-      <h1 class="section-title" style="margin-top:16px">
-        Welcome To <span class="gradient-text">YOU CREATES.</span>
-      </h1>
-      <p class="section-description">
-        A creative platform built around one simple idea:
-        imagination should have no boundaries.
-      </p>
-    </div>
-
-    <div class="about-grid">
-
-      <article class="about-card">
-        <h3>Our Vision</h3>
-        <p>
-          YOU CREATES aims to make AI-assisted video creation
-          more accessible through a clean, organized and
-          intuitive creative workspace.
-        </p>
-      </article>
-
-      <article class="about-card">
-        <h3>Our Mission</h3>
-        <p>
-          We want creators to focus on their ideas, describe
-          their visual concepts and manage video generation
-          through a straightforward interface.
-        </p>
-      </article>
-
-      <article class="about-card">
-        <h3>How It Works</h3>
-        <p>
-          Enter a text prompt, choose your preferred style,
-          aspect ratio, duration and quality. The configured
-          backend can then process your generation request.
-        </p>
-      </article>
-
-      <article class="about-card">
-        <h3>Our Technology</h3>
-        <p>
-          The website uses HTML, CSS and vanilla JavaScript.
-          It is designed for static hosting and can communicate
-          with a separately deployed secure video-generation backend.
-        </p>
-      </article>
-
-    </div>
-
-    <section class="cta-section">
-      <h2>Ready To Create Something?</h2>
-      <p>Your next idea deserves a place to begin.</p>
-      <button class="btn btn-primary" onclick="navigate('studio')">
-        Enter AI Studio →
-      </button>
-    </section>
-
-  </div>
+<div class="container content-page">
+<div class="center" style="padding:40px 0 20px">
+<span class="section-label">ABOUT YOU CREATES</span>
+<h1 class="heading" style="margin-top:14px">Your Imagination.<br><span class="gradient-text">Your Creation.</span></h1>
+<p class="description">A creative platform built to make AI-assisted video creation accessible, intuitive and exciting.</p>
+</div>
+<div class="grid about-grid">
+<div class="about-card"><h3>Our Vision</h3><p>We believe that every great video begins with an idea. YOU CREATES provides a creative environment where people can express their visual concepts through text.</p></div>
+<div class="about-card"><h3>Our Mission</h3><p>To simplify the AI video creation workflow with a polished interface, flexible settings and a seamless connection to real generation technology.</p></div>
+<div class="about-card"><h3>Our Technology</h3><p>Built using HTML, CSS and vanilla JavaScript. The application is designed for static hosting and secure communication with a separately deployed AI backend.</p></div>
+<div class="about-card"><h3>Our Promise</h3><p>We do not pretend to generate videos when no AI engine is connected. Real video output must come from a genuine backend response.</p></div>
+</div>
+<div class="cta"><h2>Start Your Creative Journey.</h2><p>Your next video begins with a simple idea.</p><button class="btn btn-primary" onclick="navigate('studio')">Enter AI Studio →</button></div>
+</div>
 </section>
 
-<!-- SETTINGS PAGE -->
+<!-- HELP -->
+
+<section class="page" id="help">
+<div class="container content-page">
+<div class="page-heading" style="padding-top:0">
+<span class="section-label">SUPPORT CENTER</span>
+<h1 class="heading" style="margin-top:10px">Help & Support</h1>
+<p class="description">Learn how to use YOU CREATES and understand its generation workflow.</p>
+</div>
+<div class="help-list">
+<details><summary>How do I create a video?</summary><p>Open AI Studio, write a prompt, select your visual style, aspect ratio, duration and quality, then submit the request. A configured backend is required for actual generation.</p></details>
+<details><summary>Why is video generation unavailable?</summary><p>The frontend needs a separately hosted backend. Until its secure HTTPS endpoint is configured, the application cannot generate real videos.</p></details>
+<details><summary>Where are my creations stored?</summary><p>Your prompt history and non-sensitive preferences are saved in localStorage in your browser. Clearing browser storage will remove them.</p></details>
+<details><summary>Can I download generated videos?</summary><p>Yes, when your backend returns a valid accessible video URL. Actual downloading also depends on the remote server's permissions and CORS configuration.</p></details>
+<details><summary>Does login work?</summary><p>The login and registration interface is provided as a frontend. Real authentication, account creation, password storage and sessions require a secure authentication backend.</p></details>
+<details><summary>Can I use this on mobile?</summary><p>Yes. The interface is responsive and designed for mobile phones, tablets and desktop browsers.</p></details>
+</div>
+</div>
+</section>
+
+<!-- PROFILE -->
+
+<section class="page" id="profile">
+<div class="container content-page">
+<div class="page-heading" style="padding-top:0">
+<span class="section-label">PERSONAL WORKSPACE</span>
+<h1 class="heading" style="margin-top:10px">My Profile</h1>
+<p class="description">Manage your local profile display preferences.</p>
+</div>
+<div class="panel profile-box">
+<div class="profile-avatar" id="profileAvatar">Y</div>
+<div class="field">
+<label class="label" for="profileName">Display Name</label>
+<input id="profileName" type="text" maxlength="50" placeholder="Your name">
+</div>
+<div class="field">
+<label class="label" for="profileEmail">Email Address</label>
+<input id="profileEmail" type="email" maxlength="150" placeholder="you@example.com">
+</div>
+<div class="auth-notice">This is a local profile preview, not an authenticated account. Real user accounts require a secure backend.</div>
+<button class="btn btn-primary" onclick="saveProfile()">Save Profile Preferences</button>
+</div>
+</div>
+</section>
+
+<!-- SETTINGS -->
 
 <section class="page" id="settings">
-
-  <div class="container content-page">
-
-    <div class="page-top">
-      <span class="section-label">✦ PERSONALIZE</span>
-      <h1 class="section-title" style="margin-top:10px">Settings</h1>
-      <p class="section-description">
-        Customize your YOU CREATES workspace.
-      </p>
-    </div>
-
-    <div class="settings-list">
-
-      <div class="settings-item">
-        <div>
-          <h3>Interface Theme</h3>
-          <p>Choose between dark and light appearance.</p>
-        </div>
-        <select id="themeSetting" aria-label="Interface theme">
-          <option value="dark">Dark</option>
-          <option value="light">Light</option>
-        </select>
-      </div>
-
-      <div class="settings-item">
-        <div>
-          <h3>Compact Interface</h3>
-          <p>Reduce spacing across workspace cards.</p>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="compactSetting">
-          <span class="toggle-track"></span>
-        </label>
-      </div>
-
-      <div class="settings-item">
-        <div>
-          <h3>Reduce Motion</h3>
-          <p>Minimize transitions and animations.</p>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="motionSetting">
-          <span class="toggle-track"></span>
-        </label>
-      </div>
-
-      <div class="settings-item">
-        <div>
-          <h3>Creation History</h3>
-          <p>Stored locally in your browser using localStorage.</p>
-        </div>
-        <button class="btn btn-secondary" onclick="navigate('history')">
-          View History →
-        </button>
-      </div>
-
-      <div class="settings-item">
-        <div>
-          <h3>Backend Connection</h3>
-          <p id="backendSettingStatus">Checking configuration...</p>
-        </div>
-        <span class="status-pill" id="backendBadge">NOT CONNECTED</span>
-      </div>
-
-    </div>
-
-    <p class="preference-message" id="preferenceMessage"
-      role="status" aria-live="polite"></p>
-
-  </div>
+<div class="container content-page">
+<div class="page-heading" style="padding-top:0">
+<span class="section-label">PERSONALIZATION</span>
+<h1 class="heading" style="margin-top:10px">Settings</h1>
+<p class="description">Configure your creative workspace.</p>
+</div>
+<div class="settings-list">
+<div class="settings-item"><div><h3>Appearance</h3><p>Choose your preferred interface theme.</p></div><select id="themeSetting"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+<div class="settings-item"><div><h3>Compact Layout</h3><p>Reduce spacing throughout the interface.</p></div><label class="toggle"><input type="checkbox" id="compactSetting"><span class="toggle-track"></span></label></div>
+<div class="settings-item"><div><h3>Reduce Motion</h3><p>Minimize animations and transitions.</p></div><label class="toggle"><input type="checkbox" id="motionSetting"><span class="toggle-track"></span></label></div>
+<div class="settings-item"><div><h3>Backend Status</h3><p id="backendDescription">No generation endpoint configured.</p></div><span class="status" id="backendBadge">NOT CONNECTED</span></div>
+<div class="settings-item"><div><h3>Creation History</h3><p>Review or remove saved browser history.</p></div><button class="btn btn-secondary btn-sm" onclick="navigate('history')">Open History →</button></div>
+</div>
+<p class="form-message" id="settingsMessage" role="status"></p>
+</div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-  <div>
-    <div class="footer-brand">YOU <span>CREATES.</span></div>
-    <p style="margin-top:5px">Imagine. Create. Inspire.</p>
-  </div>
-  <p>© <span id="year"></span> YOU CREATES. All rights reserved.</p>
+<div><div class="footer-logo">YOU <span>CREATES.</span></div><p>Your Imagination. Your Creation.</p></div>
+<p>© <span id="year"></span> YOU CREATES. All rights reserved.</p>
 </footer>
+
+<!-- LOGIN / REGISTER MODAL -->
+
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+<div class="modal">
+<button class="modal-close" onclick="closeAuth()" aria-label="Close dialog">×</button>
+<div class="logo" style="margin-bottom:20px"><span class="logo-mark">Y</span><span class="logo-name">YOU <span>CREATES</span></span></div>
+<h2 id="authTitle">Welcome Back.</h2>
+<p id="authDescription">Access your creative workspace.</p>
+<div class="auth-notice">Authentication is not connected. This interface will not create accounts, store passwords or pretend to sign you in. A secure authentication backend is required.</div>
+<div class="auth-tabs">
+<button id="loginTab" class="active" onclick="setAuthMode('login')">Sign In</button>
+<button id="registerTab" onclick="setAuthMode('register')">Register</button>
+</div>
+<form id="authForm">
+<div class="auth-fields">
+<div id="nameField" class="hidden"><label class="label" for="authName">Full Name</label><input id="authName" type="text" maxlength="50" autocomplete="name" placeholder="Your name"></div>
+<div><label class="label" for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+<div><label class="label" for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters"></div>
+<button type="submit" class="btn btn-primary">Continue</button>
+</div>
+<p id="authMessage" class="form-message" role="status"></p>
+</form>
+</div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 
 /* =====================================================
-   YOU CREATES
-   SINGLE-FILE FRONTEND APPLICATION
+   YOU CREATES — APPLICATION
+   Single-file vanilla JavaScript
    ===================================================== */
 
 
-/* -----------------------------------------------------
+/* =====================================================
    1. BACKEND CONFIGURATION
-   -----------------------------------------------------
+   =====================================================
 
-   GitHub Pages only hosts static frontend files.
+   Configure this object only after deploying your backend.
 
-   To enable real AI generation, deploy a secure backend
-   separately and set apiEndpoint to its HTTPS URL.
+   Do not place AI provider API keys, passwords or other
+   secrets in this frontend file.
 
-   Expected backend contract:
+   BACKEND CONTRACT:
 
-   POST /api/generate-video
+   Generation:
+   POST {generationEndpoint}
 
-   Request JSON:
+   JSON request:
    {
-     "prompt": "Video description",
-     "style": "Cinematic",
-     "duration": 10,
-     "aspectRatio": "16:9",
-     "quality": "HD"
+     prompt: string,
+     style: string,
+     duration: number,
+     aspectRatio: string,
+     quality: string
    }
 
-   Successful response JSON:
+   The server may return either:
+
+   A. Completed generation:
    {
-     "videoUrl": "https://your-server.com/video.mp4"
+     status: "completed",
+     videoUrl: "https://..."
    }
 
-   The backend may return a task ID instead if it uses
-   asynchronous processing. In that case, update the
-   frontend integration to poll a secure status endpoint.
+   B. Asynchronous generation:
+   {
+     status: "pending",
+     jobId: "...",
+     statusUrl: "https://..."
+   }
 
-   NEVER put secret API keys in this file.
-   Keep provider credentials on the backend server.
-   ----------------------------------------------------- */
+   For asynchronous generation, statusUrl must be a
+   real URL supplied by your backend.
+
+   Subsequent polling GET requests use that URL.
+
+   Status responses:
+   {
+     status: "pending" | "processing" |
+             "completed" | "failed",
+     videoUrl: "https://...",
+     message: "Optional message"
+   }
+
+   The backend should implement authentication,
+   authorization, rate limiting, validation and
+   provider credentials securely.
+
+   No provider endpoint or generation service is
+   assumed by this frontend.
+   ===================================================== */
 
 window.YOU_CREATES_CONFIG = {
-  apiEndpoint: "",
+  generationEndpoint: "",
+
+  // Backend may return statusUrl with its job response.
+  // Alternatively, configure a real URL template:
+  // statusUrlTemplate: "https://your-server/jobs/{jobId}"
+
+  statusUrlTemplate: "",
+
+  pollingInterval: 3000,
+  maxPollingTime: 600000,
   requestTimeout: 120000
 };
 
 
-/* -----------------------------------------------------
-   2. APPLICATION CONSTANTS
-   ----------------------------------------------------- */
+/* =====================================================
+   2. CONSTANTS AND STATE
+   ===================================================== */
 
 const STORAGE = {
-  history: "you_creates_history_v1",
-  settings: "you_creates_settings_v1"
+  history: "yc_history_v2",
+  settings: "yc_settings_v2",
+  profile: "yc_profile_v2"
 };
 
 const MAX_HISTORY = 100;
 
-let selectedAspectRatio = "16:9";
-let currentVideoUrl = null;
+let selectedRatio = "16:9";
 let activeController = null;
+let activePollController = null;
+let generationCancelled = false;
+let currentVideoUrl = null;
 let toastTimer = null;
+let authMode = "login";
 
 
-/* -----------------------------------------------------
-   3. SAFE STORAGE HELPERS
-   ----------------------------------------------------- */
+/* =====================================================
+   3. SAFE STORAGE
+   ===================================================== */
 
 function readStorage(key, fallback) {
   try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
   } catch (error) {
-    console.warn("Storage read failed:", error);
+    console.warn("Storage unavailable:", error);
     return fallback;
   }
 }
@@ -1802,507 +921,472 @@ function writeStorage(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
     return true;
   } catch (error) {
-    console.error("Storage write failed:", error);
-    showToast("Unable to save data. Browser storage may be full.");
+    toast("Unable to save. Browser storage may be unavailable or full.");
     return false;
   }
 }
 
 function getHistory() {
-  const data = readStorage(STORAGE.history, []);
-  return Array.isArray(data) ? data : [];
+  const result = readStorage(STORAGE.history, []);
+  return Array.isArray(result) ? result : [];
 }
 
-function saveHistory(data) {
-  return writeStorage(STORAGE.history, data.slice(0, MAX_HISTORY));
+function saveHistory(items) {
+  return writeStorage(STORAGE.history, items.slice(0, MAX_HISTORY));
+}
+
+function updateHistory(id, changes) {
+  const items = getHistory();
+  const index = items.findIndex(item => item.id === id);
+
+  if (index === -1) return;
+
+  items[index] = {...items[index], ...changes};
+  saveHistory(items);
 }
 
 
-/* -----------------------------------------------------
+/* =====================================================
    4. NAVIGATION
-   ----------------------------------------------------- */
+   ===================================================== */
+
+const pages = [
+  "home","dashboard","studio","history",
+  "about","help","profile","settings"
+];
 
 function navigate(page) {
+  if (!pages.includes(page)) return;
 
-  const validPages = [
-    "home",
-    "studio",
-    "history",
-    "about",
-    "settings"
-  ];
-
-  if (!validPages.includes(page)) return;
-
-  document.querySelectorAll(".page").forEach(section => {
-    section.classList.remove("active");
+  document.querySelectorAll(".page").forEach(element => {
+    element.classList.remove("active");
   });
 
-  const target = document.getElementById(page);
-
-  if (!target) return;
-
-  target.classList.add("active");
+  document.getElementById(page).classList.add("active");
 
   document.querySelectorAll(".nav-links button").forEach(button => {
     const active = button.dataset.page === page;
     button.classList.toggle("active", active);
-    if (active) {
-      button.setAttribute("aria-current", "page");
-    } else {
-      button.removeAttribute("aria-current");
-    }
+    if (active) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
   });
 
-  closeMobileMenu();
+  closeMenu();
 
+  if (page === "dashboard") renderDashboard();
   if (page === "history") renderHistory();
+  if (page === "settings") syncSettings();
+  if (page === "profile") syncProfile();
 
-  if (page === "settings") {
-    syncSettingsUI();
-    updateBackendStatus();
-  }
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+const menu = document.getElementById("navLinks");
+const menuButton = document.getElementById("menuToggle");
 
-/* -----------------------------------------------------
-   5. MOBILE NAVIGATION
-   ----------------------------------------------------- */
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.textContent = open ? "✕" : "☰";
+menuButton.addEventListener("click",()=>{
+  const opened = menu.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded",String(opened));
+  menuButton.textContent = opened ? "✕" : "☰";
 });
 
-function closeMobileMenu() {
-  navLinks.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.textContent = "☰";
+function closeMenu() {
+  menu.classList.remove("open");
+  menuButton.textContent = "☰";
+  menuButton.setAttribute("aria-expanded","false");
 }
 
 
-/* -----------------------------------------------------
-   6. TOAST NOTIFICATIONS
-   ----------------------------------------------------- */
+/* =====================================================
+   5. TOAST
+   ===================================================== */
 
-function showToast(message) {
-
-  const toast = document.getElementById("toast");
-
-  toast.textContent = message;
-  toast.classList.add("show");
+function toast(message) {
+  const element = document.getElementById("toast");
+  element.textContent = message;
+  element.classList.add("show");
 
   clearTimeout(toastTimer);
 
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 3500);
+  toastTimer = setTimeout(()=>{
+    element.classList.remove("show");
+  },3500);
 }
 
 
-/* -----------------------------------------------------
-   7. PROMPT CHARACTER COUNTER
-   ----------------------------------------------------- */
+/* =====================================================
+   6. PROMPT EDITOR
+   ===================================================== */
 
 const promptInput = document.getElementById("prompt");
-const charCount = document.getElementById("charCount");
 
-promptInput.addEventListener("input", () => {
-  charCount.textContent =
+promptInput.addEventListener("input",()=>{
+  document.getElementById("charCount").textContent =
     promptInput.value.length + " / 2000";
 });
 
-
-/* -----------------------------------------------------
-   8. ASPECT RATIO SELECTION
-   ----------------------------------------------------- */
-
-document.querySelectorAll(".aspect-option").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    document.querySelectorAll(".aspect-option").forEach(option => {
-      option.classList.remove("selected");
-      option.setAttribute("aria-pressed", "false");
-    });
-
-    button.classList.add("selected");
-    button.setAttribute("aria-pressed", "true");
-
-    selectedAspectRatio = button.dataset.ratio;
-
-    updateVideoInformation();
+document.querySelectorAll(".example-chip").forEach(button=>{
+  button.addEventListener("click",()=>{
+    promptInput.value = button.dataset.prompt;
+    document.getElementById("charCount").textContent =
+      promptInput.value.length + " / 2000";
+    promptInput.focus();
+    toast("Example prompt added.");
   });
-
 });
 
 
-/* -----------------------------------------------------
-   9. UPDATE VIDEO INFORMATION
-   ----------------------------------------------------- */
+/* =====================================================
+   7. RATIO SELECTION
+   ===================================================== */
 
-function updateVideoInformation() {
+function selectRatio(ratio) {
+  if (!["16:9","9:16","1:1"].includes(ratio)) return;
 
+  selectedRatio = ratio;
+
+  document.querySelectorAll(".ratio").forEach(button=>{
+    const active = button.dataset.ratio === ratio;
+    button.classList.toggle("selected",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+
+  updateInfo();
+}
+
+document.querySelectorAll(".ratio").forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectRatio(button.dataset.ratio);
+  });
+});
+
+
+/* =====================================================
+   8. GENERATOR INFORMATION
+   ===================================================== */
+
+function updateInfo() {
   document.getElementById("infoStyle").textContent =
     document.getElementById("style").value;
 
-  document.getElementById("infoRatio").textContent =
-    selectedAspectRatio;
+  document.getElementById("infoRatio").textContent = selectedRatio;
 
   document.getElementById("infoDuration").textContent =
     document.getElementById("duration").value + " seconds";
 
   document.getElementById("infoQuality").textContent =
     document.getElementById("quality").value;
-
 }
 
-["style", "duration", "quality"].forEach(id => {
-  document.getElementById(id).addEventListener("change", updateVideoInformation);
+["style","duration","quality"].forEach(id=>{
+  document.getElementById(id).addEventListener("change",updateInfo);
 });
 
 
-/* -----------------------------------------------------
-   10. PREVIEW STATE MANAGEMENT
-   ----------------------------------------------------- */
+/* =====================================================
+   9. GENERATION UI
+   ===================================================== */
 
-function setPreviewState(state, message = "") {
+function message(text,type="") {
+  const element = document.getElementById("formMessage");
+  element.textContent = text;
+  element.className = "form-message " + type;
+}
 
-  const preview = document.getElementById("previewBox");
+function setStatus(text) {
+  document.getElementById("generationStatus").textContent = text;
+}
+
+function setBusy(busy) {
+  const button = document.getElementById("generateButton");
+  const cancel = document.getElementById("cancelButton");
+
+  button.disabled = busy;
+  cancel.disabled = !busy;
+
+  button.textContent = busy ? "◌ Processing..." : "✦ Generate Video";
+}
+
+function setPreview(state,text="") {
+  const box = document.getElementById("previewBox");
   const video = document.getElementById("previewVideo");
   const actions = document.getElementById("previewActions");
 
   video.classList.remove("visible");
   actions.classList.remove("visible");
+  box.style.display = "grid";
 
-  preview.style.display = "flex";
+  box.replaceChildren();
+
+  const content = document.createElement("div");
+  const symbol = document.createElement("div");
+  symbol.className = "preview-symbol";
+
+  const heading = document.createElement("h3");
+  const paragraph = document.createElement("p");
 
   if (state === "loading") {
-
-    preview.innerHTML = `
-      <div class="preview-empty">
-        <div class="loader"></div>
-        <h3>Processing Request</h3>
-        <p></p>
-      </div>
-    `;
-
-    preview.querySelector("p").textContent = message ||
-      "Waiting for your secure generation server.";
+    symbol.className = "loader";
+    heading.textContent = "Processing Your Video";
+    paragraph.textContent = text || "Waiting for the generation server.";
 
   } else if (state === "error") {
-
-    preview.innerHTML = `
-      <div class="preview-empty">
-        <div class="preview-symbol preview-error">!</div>
-        <h3>Generation Unavailable</h3>
-        <p></p>
-      </div>
-    `;
-
-    preview.querySelector("p").textContent = message;
-
-  } else if (state === "success") {
-
-    preview.style.display = "none";
-    video.classList.add("visible");
-    actions.classList.add("visible");
+    symbol.textContent = "!";
+    heading.textContent = "Generation Unavailable";
+    paragraph.textContent = text;
+    paragraph.style.color = "#ff777f";
 
   } else {
-
-    preview.innerHTML = `
-      <div class="preview-empty" id="previewEmpty">
-        <div class="preview-symbol">▶</div>
-        <h3>Your Video Appears Here</h3>
-        <p>
-          Submit a prompt to begin. A connected backend
-          is required to generate actual AI videos.
-        </p>
-      </div>
-    `;
-
-  }
-}
-
-
-/* -----------------------------------------------------
-   11. GENERATION STATUS
-   ----------------------------------------------------- */
-
-function setGenerationStatus(status) {
-  document.getElementById("generationStatus").textContent = status;
-}
-
-function setFormMessage(message, type = "") {
-
-  const element = document.getElementById("formMessage");
-
-  element.textContent = message;
-  element.className = "form-message " + type;
-
-}
-
-
-/* -----------------------------------------------------
-   12. GENERATION HISTORY
-   ----------------------------------------------------- */
-
-function addHistory(entry) {
-
-  const history = getHistory();
-
-  history.unshift(entry);
-
-  saveHistory(history);
-}
-
-function updateHistoryEntry(id, updates) {
-
-  const history = getHistory();
-
-  const index = history.findIndex(item => item.id === id);
-
-  if (index === -1) return;
-
-  history[index] = {
-    ...history[index],
-    ...updates
-  };
-
-  saveHistory(history);
-}
-
-
-/* -----------------------------------------------------
-   13. HISTORY DISPLAY
-   ----------------------------------------------------- */
-
-function renderHistory() {
-
-  const list = document.getElementById("historyList");
-  const history = getHistory();
-
-  document.getElementById("historyCount").textContent =
-    history.length + " saved request" +
-    (history.length === 1 ? "" : "s");
-
-  list.replaceChildren();
-
-  if (!history.length) {
-
-    const empty = document.createElement("div");
-    empty.className = "empty-state";
-
-    const icon = document.createElement("div");
-    icon.className = "empty-icon";
-    icon.textContent = "◷";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "No Creations Yet";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent =
-      "Your submitted video prompts will appear here.";
-
-    const button = document.createElement("button");
-    button.className = "btn btn-primary";
-    button.textContent = "Create Your First Video";
-    button.addEventListener("click", () => navigate("studio"));
-
-    empty.append(icon, heading, paragraph, button);
-    list.appendChild(empty);
-
-    return;
+    symbol.textContent = "▶";
+    heading.textContent = "Your Video Appears Here";
+    paragraph.textContent = "Connect an AI backend to receive actual generated videos.";
   }
 
-  history.forEach(item => {
-
-    const card = document.createElement("article");
-    card.className = "history-item";
-
-    const details = document.createElement("div");
-    details.style.minWidth = "0";
-
-    const heading = document.createElement("h3");
-    heading.textContent = item.prompt;
-
-    const date = document.createElement("p");
-
-    const parsedDate = new Date(item.timestamp);
-
-    date.textContent = isNaN(parsedDate.getTime())
-      ? "Date unavailable"
-      : parsedDate.toLocaleString();
-
-    const metadata = document.createElement("div");
-    metadata.className = "history-meta";
-
-    [
-      item.style,
-      item.aspectRatio,
-      item.duration + " sec",
-      item.quality,
-      item.status || "Submitted"
-    ].forEach(value => {
-      const span = document.createElement("span");
-      span.textContent = value;
-      metadata.appendChild(span);
-    });
-
-    details.append(heading, date, metadata);
-
-    const actions = document.createElement("div");
-    actions.className = "history-actions";
-
-    const reuseButton = document.createElement("button");
-    reuseButton.className = "icon-button";
-    reuseButton.textContent = "↗";
-    reuseButton.title = "Reuse this prompt";
-    reuseButton.setAttribute("aria-label", "Reuse this prompt");
-
-    reuseButton.addEventListener("click", () => {
-      promptInput.value = item.prompt;
-      charCount.textContent = item.prompt.length + " / 2000";
-
-      document.getElementById("style").value = item.style;
-      document.getElementById("duration").value = String(item.duration);
-      document.getElementById("quality").value = item.quality;
-
-      selectAspectRatio(item.aspectRatio);
-
-      updateVideoInformation();
-
-      navigate("studio");
-      showToast("Prompt restored in AI Studio.");
-    });
-
-    actions.appendChild(reuseButton);
-
-    if (item.videoUrl) {
-
-      const videoButton = document.createElement("button");
-      videoButton.className = "icon-button";
-      videoButton.textContent = "▶";
-      videoButton.title = "Preview saved video";
-
-      videoButton.addEventListener("click", () => {
-        navigate("studio");
-        displayVideo(item.videoUrl);
-        setGenerationStatus("Video loaded from history");
-      });
-
-      actions.appendChild(videoButton);
-    }
-
-    card.append(details, actions);
-    list.appendChild(card);
-
-  });
-
+  content.append(symbol,heading,paragraph);
+  box.appendChild(content);
 }
 
 
-/* -----------------------------------------------------
-   14. SELECT ASPECT RATIO FROM HISTORY
-   ----------------------------------------------------- */
+/* =====================================================
+   10. URL VALIDATION
+   ===================================================== */
 
-function selectAspectRatio(ratio) {
-
-  const validRatios = ["16:9", "9:16", "1:1"];
-
-  if (!validRatios.includes(ratio)) return;
-
-  selectedAspectRatio = ratio;
-
-  document.querySelectorAll(".aspect-option").forEach(button => {
-
-    const active = button.dataset.ratio === ratio;
-
-    button.classList.toggle("selected", active);
-    button.setAttribute("aria-pressed", String(active));
-
-  });
-
-}
-
-
-/* -----------------------------------------------------
-   15. CLEAR HISTORY
-   ----------------------------------------------------- */
-
-function clearHistory() {
-
-  if (!getHistory().length) {
-    showToast("Your history is already empty.");
-    return;
-  }
-
-  const confirmed = confirm(
-    "Are you sure you want to permanently clear your creation history from this browser?"
-  );
-
-  if (!confirmed) return;
-
-  try {
-    localStorage.removeItem(STORAGE.history);
-  } catch (error) {
-    showToast("Unable to clear browser history.");
-    return;
-  }
-
-  renderHistory();
-  showToast("Creation history cleared.");
-}
-
-
-/* -----------------------------------------------------
-   16. VIDEO URL VALIDATION
-   ----------------------------------------------------- */
-
-function validateVideoUrl(value) {
-
+function validateHttpUrl(value,description="URL") {
   if (typeof value !== "string" || !value.trim()) {
-    throw new Error("The server did not return a video URL.");
+    throw new Error("The server did not return a valid " + description + ".");
   }
 
   let url;
 
   try {
-    url = new URL(value, window.location.origin);
-  } catch (error) {
-    throw new Error("The server returned an invalid video URL.");
+    url = new URL(value,window.location.origin);
+  } catch {
+    throw new Error("Invalid " + description + " received from the server.");
   }
 
-  if (!["http:", "https:"].includes(url.protocol)) {
-    throw new Error("The returned video URL uses an unsupported protocol.");
+  if (!["http:","https:"].includes(url.protocol)) {
+    throw new Error("Unsupported URL protocol.");
   }
 
   if (url.username || url.password) {
-    throw new Error("Video URLs containing embedded credentials are not allowed.");
+    throw new Error("URLs containing embedded credentials are not allowed.");
   }
 
-  if (window.location.protocol === "https:" && url.protocol !== "https:") {
-    throw new Error("Secure HTTPS video hosting is required.");
+  if (location.protocol === "https:" && url.protocol !== "https:") {
+    throw new Error("Secure HTTPS URLs are required.");
   }
 
   return url.href;
 }
 
 
-/* -----------------------------------------------------
-   17. DISPLAY REAL VIDEO
-   ----------------------------------------------------- */
+/* =====================================================
+   11. BACKEND CONFIGURATION VALIDATION
+   ===================================================== */
+
+function getGenerationEndpoint() {
+  const configured = window.YOU_CREATES_CONFIG.generationEndpoint;
+
+  if (typeof configured !== "string" || !configured.trim()) {
+    return null;
+  }
+
+  return validateHttpUrl(configured,"backend endpoint");
+}
+
+function getStatusEndpoint(data) {
+  let endpoint = data.statusUrl;
+
+  if (!endpoint && data.jobId) {
+    const template = window.YOU_CREATES_CONFIG.statusUrlTemplate;
+
+    if (template) {
+      endpoint = template.replace(
+        "{jobId}",
+        encodeURIComponent(String(data.jobId))
+      );
+    }
+  }
+
+  if (!endpoint) {
+    throw new Error(
+      "The server returned a job without a status URL. Configure a real status URL in the backend response or integration settings."
+    );
+  }
+
+  const url = validateHttpUrl(endpoint,"job status URL");
+
+  // Avoid silently sending requests to an unexpected external origin.
+  const parsed = new URL(url);
+  const base = new URL(window.YOU_CREATES_CONFIG.generationEndpoint,location.href);
+
+  if (parsed.origin !== base.origin) {
+    throw new Error("Job status URL must use the same backend origin as the generation endpoint.");
+  }
+
+  return url;
+}
+
+
+/* =====================================================
+   12. REQUEST WITH TIMEOUT
+   ===================================================== */
+
+async function fetchJson(url,options,timeoutMs) {
+  const controller = new AbortController();
+
+  if (options.signal) {
+    if (options.signal.aborted) {
+      controller.abort();
+    } else {
+      options.signal.addEventListener("abort",()=>{
+        controller.abort();
+      },{once:true});
+    }
+  }
+
+  const timeout = setTimeout(()=>{
+    controller.abort();
+  },timeoutMs);
+
+  try {
+    const response = await fetch(url,{
+      ...options,
+      signal:controller.signal
+    });
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("The server returned an invalid JSON response.");
+    }
+
+    if (!response.ok) {
+      const detail =
+        typeof data.message === "string"
+          ? data.message.slice(0,400)
+          : "Request failed.";
+
+      throw new Error("Server error " + response.status + ": " + detail);
+    }
+
+    return data;
+
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+
+/* =====================================================
+   13. GENERATION REQUEST
+   ===================================================== */
+
+async function submitGeneration(payload,signal) {
+
+  const endpoint = getGenerationEndpoint();
+
+  if (!endpoint) {
+    throw new Error("AI engine is not connected yet.");
+  }
+
+  return fetchJson(endpoint,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "Accept":"application/json"
+    },
+    body:JSON.stringify(payload),
+    signal
+  },Number(window.YOU_CREATES_CONFIG.requestTimeout)||120000);
+}
+
+
+/* =====================================================
+   14. ASYNCHRONOUS JOB POLLING
+   ===================================================== */
+
+async function pollGeneration(data,signal) {
+
+  const endpoint = getStatusEndpoint(data);
+
+  const interval = Math.max(
+    1000,
+    Number(window.YOU_CREATES_CONFIG.pollingInterval)||3000
+  );
+
+  const maxTime = Math.max(
+    interval,
+    Number(window.YOU_CREATES_CONFIG.maxPollingTime)||600000
+  );
+
+  const start = Date.now();
+
+  while (Date.now()-start < maxTime) {
+
+    if (signal.aborted) {
+      throw new DOMException("Generation cancelled","AbortError");
+    }
+
+    await new Promise((resolve,reject)=>{
+      const timer = setTimeout(resolve,interval);
+
+      signal.addEventListener("abort",()=>{
+        clearTimeout(timer);
+        reject(new DOMException("Generation cancelled","AbortError"));
+      },{once:true});
+    });
+
+    if (signal.aborted) {
+      throw new DOMException("Generation cancelled","AbortError");
+    }
+
+    const result = await fetchJson(endpoint,{
+      method:"GET",
+      headers:{"Accept":"application/json"},
+      signal
+    },30000);
+
+    const status = String(result.status||"").toLowerCase();
+
+    if (status === "completed") {
+      return result;
+    }
+
+    if (status === "failed") {
+      throw new Error(
+        typeof result.message === "string"
+          ? result.message.slice(0,500)
+          : "Video generation failed on the server."
+      );
+    }
+
+    if (!["pending","processing"].includes(status)) {
+      throw new Error("The backend returned an unsupported job status.");
+    }
+
+    setStatus(status === "pending" ? "Waiting in queue" : "Processing");
+    setPreview(
+      "loading",
+      status === "pending"
+        ? "Your request is waiting in the generation queue."
+        : "Your video is being processed by the AI engine."
+    );
+  }
+
+  throw new Error("Video generation timed out while waiting for the backend.");
+}
+
+
+/* =====================================================
+   15. VIDEO DISPLAY
+   ===================================================== */
 
 function displayVideo(url) {
 
-  const validUrl = validateVideoUrl(url);
-
+  const validUrl = validateHttpUrl(url,"video URL");
   const video = document.getElementById("previewVideo");
 
   video.pause();
@@ -2313,38 +1397,81 @@ function displayVideo(url) {
 
   currentVideoUrl = validUrl;
 
-  setPreviewState("success");
+  document.getElementById("previewBox").style.display = "none";
 
-  document.getElementById("downloadButton").onclick = () => {
+  video.classList.add("visible");
+  document.getElementById("previewActions").classList.add("visible");
 
-    const anchor = document.createElement("a");
-
-    anchor.href = currentVideoUrl;
-    anchor.download = "you-creates-video.mp4";
-    anchor.target = "_blank";
-    anchor.rel = "noopener noreferrer";
-
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-
-  };
-
-  video.addEventListener("error", () => {
-    if (video.src && currentVideoUrl) {
-      showToast("Video could not be loaded. Check the server URL and CORS settings.");
+  video.addEventListener("error",()=>{
+    if (currentVideoUrl === validUrl) {
+      toast("The remote video could not be loaded. Check the server URL and CORS permissions.");
     }
-  }, { once: true });
-
+  },{once:true});
 }
 
 
-/* -----------------------------------------------------
-   18. CLEAR VIDEO PREVIEW
-   ----------------------------------------------------- */
+/* =====================================================
+   16. VIDEO DOWNLOAD
+   ===================================================== */
+
+async function downloadVideo() {
+  if (!currentVideoUrl) {
+    toast("No generated video is available.");
+    return;
+  }
+
+  const button = document.querySelector("#previewActions .btn-primary");
+  button.disabled = true;
+
+  try {
+    const response = await fetch(currentVideoUrl);
+
+    if (!response.ok) {
+      throw new Error("Video download is unavailable.");
+    }
+
+    const blob = await response.blob();
+
+    if (!blob.type.startsWith("video/")) {
+      throw new Error("The returned file is not recognized as a video.");
+    }
+
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = objectUrl;
+    link.download = "you-creates-video.mp4";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(objectUrl),30000);
+
+    toast("Download started.");
+
+  } catch(error) {
+
+    // Cross-origin download fallback. Browser/server permissions apply.
+    const link = document.createElement("a");
+    link.href = currentVideoUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.click();
+
+    toast("Opening video. Direct download may require server CORS permissions.");
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+
+/* =====================================================
+   17. RESET PREVIEW
+   ===================================================== */
 
 function resetPreview() {
-
   const video = document.getElementById("previewVideo");
 
   video.pause();
@@ -2353,481 +1480,607 @@ function resetPreview() {
 
   currentVideoUrl = null;
 
-  setPreviewState("empty");
-  setGenerationStatus("Waiting for prompt");
+  video.classList.remove("visible");
+  document.getElementById("previewActions").classList.remove("visible");
 
-  showToast("Preview cleared.");
+  setPreview("empty");
+  setStatus("Waiting for prompt");
 
+  toast("Video preview cleared.");
 }
 
 
-/* -----------------------------------------------------
-   19. BACKEND CONFIGURATION CHECK
-   ----------------------------------------------------- */
-
-function getApiEndpoint() {
-
-  const endpoint = window.YOU_CREATES_CONFIG.apiEndpoint;
-
-  if (typeof endpoint !== "string" || !endpoint.trim()) {
-    return null;
-  }
-
-  let url;
-
-  try {
-    url = new URL(endpoint, window.location.origin);
-  } catch (error) {
-    throw new Error("Backend endpoint configuration is invalid.");
-  }
-
-  if (!["https:", "http:"].includes(url.protocol)) {
-    throw new Error("Backend must use HTTP or HTTPS.");
-  }
-
-  if (window.location.protocol === "https:" && url.protocol !== "https:") {
-    throw new Error("Backend must use HTTPS on this website.");
-  }
-
-  if (url.username || url.password) {
-    throw new Error("Do not include credentials in the backend URL.");
-  }
-
-  return url.href;
-}
-
-function updateBackendStatus() {
-
-  const configured = Boolean(
-    window.YOU_CREATES_CONFIG.apiEndpoint &&
-    window.YOU_CREATES_CONFIG.apiEndpoint.trim()
-  );
-
-  document.getElementById("backendSettingStatus").textContent =
-    configured
-      ? "Backend endpoint configured. Connection is checked when you generate."
-      : "No backend endpoint configured. Real AI generation is unavailable.";
-
-  const badge = document.getElementById("backendBadge");
-
-  badge.textContent = configured ? "CONFIGURED" : "NOT CONNECTED";
-
-}
-
-
-/* -----------------------------------------------------
-   20. CORE GENERATION FUNCTION
-   -----------------------------------------------------
-
-   This is the modular integration point for a real AI
-   generation backend.
-
-   No fake generation is performed here.
-
-   The secure backend must handle AI provider requests,
-   credentials, billing, rate limiting and video creation.
-
-   The frontend expects a completed response containing:
-   { "videoUrl": "https://example.com/video.mp4" }
-
-   For long-running jobs, implement server-side task
-   polling or a webhook-based completion workflow.
-   ----------------------------------------------------- */
+/* =====================================================
+   18. GENERATE VIDEO — MAIN FUNCTION
+   ===================================================== */
 
 async function generateVideo() {
+
+  if (activeController) {
+    toast("A generation request is already active.");
+    return;
+  }
 
   const prompt = promptInput.value.trim();
 
   const style = document.getElementById("style").value;
-
-  const duration = Number(
-    document.getElementById("duration").value
-  );
-
+  const duration = Number(document.getElementById("duration").value);
   const quality = document.getElementById("quality").value;
 
-  const aspectRatio = selectedAspectRatio;
-
-  const button = document.getElementById("generateButton");
-
-  if (activeController) {
-    showToast("A generation request is already running.");
-    return;
-  }
-
-  /* Prompt validation */
-
-  if (!prompt) {
-
-    setFormMessage("Please enter a video description.", "error");
-    promptInput.focus();
-    showToast("A video prompt is required.");
-    return;
-
-  }
-
   if (prompt.length < 10) {
-
-    setFormMessage(
-      "Please provide at least 10 characters describing your video.",
-      "error"
-    );
-
+    message("Please describe your video using at least 10 characters.","error");
     promptInput.focus();
     return;
-
   }
 
   if (prompt.length > 2000) {
-
-    setFormMessage("Your prompt exceeds the maximum length.", "error");
+    message("Your prompt exceeds the maximum length.","error");
     return;
-
   }
 
-  /* Check backend */
+  if (!["Cinematic","Anime","Realistic","Fantasy","3D Animation","Documentary"].includes(style)) {
+    message("Invalid visual style.","error");
+    return;
+  }
+
+  if (![5,10,15].includes(duration)) {
+    message("Invalid video duration.","error");
+    return;
+  }
+
+  if (!["Standard","HD","Full HD","4K"].includes(quality)) {
+    message("Invalid video quality.","error");
+    return;
+  }
 
   let endpoint;
 
   try {
-    endpoint = getApiEndpoint();
-  } catch (error) {
-
-    setFormMessage(error.message, "error");
-    setPreviewState("error", error.message);
-
+    endpoint = getGenerationEndpoint();
+  } catch(error) {
+    message(error.message,"error");
+    setStatus("Configuration error");
+    setPreview("error",error.message);
     return;
   }
 
   if (!endpoint) {
-
-    const message =
-      "AI generation is not connected yet. Configure a secure backend endpoint to generate actual videos.";
-
-    setFormMessage(message, "error");
-    setGenerationStatus("Backend not connected");
-    setPreviewState("error", message);
-
-    showToast("Connect a backend before generating videos.");
-
+    const error = "AI engine is not connected yet.";
+    message(error + " Configure your secure backend endpoint to generate actual videos.","error");
+    setStatus("Backend not connected");
+    setPreview("error",error);
     return;
-
   }
 
-  /* Prepare request */
-
-  const requestId = (
+  const id = (
     window.crypto && window.crypto.randomUUID
       ? window.crypto.randomUUID()
-      : String(Date.now()) + "-" + Math.random().toString(36).slice(2)
+      : String(Date.now()) + Math.random().toString(36).slice(2)
   );
 
-  const requestData = {
+  const payload = {
     prompt,
     style,
     duration,
-    aspectRatio,
+    aspectRatio:selectedRatio,
     quality
   };
 
-  const historyEntry = {
-    id: requestId,
-    prompt,
-    style,
-    duration,
-    aspectRatio,
-    quality,
-    timestamp: new Date().toISOString(),
-    status: "Submitted",
-    videoUrl: null
+  const entry = {
+    id,
+    ...payload,
+    timestamp:new Date().toISOString(),
+    status:"pending",
+    videoUrl:null
   };
 
-  addHistory(historyEntry);
+  const previous = getHistory();
+  saveHistory([entry,...previous]);
 
+  generationCancelled = false;
   activeController = new AbortController();
 
-  const timeout = setTimeout(() => {
-    if (activeController) activeController.abort();
-  }, Math.max(1000, Number(window.YOU_CREATES_CONFIG.requestTimeout) || 120000));
-
-  button.disabled = true;
-  button.textContent = "◌ Processing...";
-
-  setFormMessage("Submitting your request to the configured backend.");
-  setGenerationStatus("Generating");
-  setPreviewState("loading", "Waiting for the generation server.");
+  setBusy(true);
+  message("Submitting request to the configured AI backend...");
+  setStatus("Submitting");
+  setPreview("loading","Connecting to your configured generation server.");
 
   try {
 
-    const response = await fetch(endpoint, {
+    const result = await submitGeneration(payload,activeController.signal);
 
-      method: "POST",
+    if (generationCancelled) return;
 
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
+    let finalResult = result;
+    let status = String(result.status||"").toLowerCase();
 
-      body: JSON.stringify(requestData),
+    if (status === "failed") {
+      throw new Error(result.message || "Generation failed.");
+    }
 
-      signal: activeController.signal
+    if (status === "pending" || status === "processing") {
 
-    });
-
-    if (!response.ok) {
-
-      let serverMessage = "The generation server returned an error.";
-
-      try {
-        const errorData = await response.json();
-
-        if (
-          typeof errorData.message === "string" &&
-          errorData.message.length < 500
-        ) {
-          serverMessage = errorData.message;
-        }
-
-      } catch (error) {
-        // Keep the generic error message.
+      if (!result.jobId && !result.statusUrl &&
+          !window.YOU_CREATES_CONFIG.statusUrlTemplate) {
+        throw new Error("Backend returned an asynchronous job without a usable status URL.");
       }
 
-      throw new Error(
-        "Server error (" + response.status + "): " + serverMessage
-      );
+      updateHistory(id,{status});
+      finalResult = await pollGeneration(result,activeController.signal);
+      status = String(finalResult.status||"").toLowerCase();
 
     }
 
-    const result = await response.json();
+    if (generationCancelled) return;
 
-    if (!result || typeof result !== "object") {
-      throw new Error("The server returned an invalid response.");
+    if (status !== "completed") {
+      throw new Error("The backend did not confirm video completion.");
     }
 
-    const videoUrl = validateVideoUrl(result.videoUrl);
+    const videoUrl = validateHttpUrl(finalResult.videoUrl,"video URL");
 
     displayVideo(videoUrl);
 
-    updateHistoryEntry(requestId, {
-      status: "Completed",
+    updateHistory(id,{
+      status:"completed",
       videoUrl
     });
 
-    setGenerationStatus("Video received successfully");
+    setStatus("Completed");
+    message("A real video was received from your backend.","success");
+    toast("Video successfully received.");
 
-    setFormMessage(
-      "Your real video has been received from the connected backend.",
-      "success"
-    );
+  } catch(error) {
 
-    showToast("Video received successfully.");
-
-  } catch (error) {
-
-    const aborted = error.name === "AbortError";
-
-    const message = aborted
-      ? "The generation request timed out or was cancelled."
-      : error.message || "An unexpected generation error occurred.";
-
-    updateHistoryEntry(requestId, {
-      status: "Failed"
-    });
-
-    setGenerationStatus("Generation failed");
-    setPreviewState("error", message);
-    setFormMessage(message, "error");
-
-    showToast(message);
+    if (generationCancelled || error.name === "AbortError") {
+      updateHistory(id,{status:"cancelled"});
+      setStatus("Cancelled");
+      message("Generation request cancelled.");
+      setPreview("error","The generation request was cancelled.");
+    } else {
+      updateHistory(id,{status:"failed"});
+      setStatus("Failed");
+      message(error.message,"error");
+      setPreview("error",error.message);
+      toast(error.message);
+    }
 
   } finally {
 
-    clearTimeout(timeout);
-
     activeController = null;
-
-    button.disabled = false;
-    button.textContent = "✦ Generate Video";
+    activePollController = null;
+    generationCancelled = false;
+    setBusy(false);
 
   }
-
 }
 
 
-/* -----------------------------------------------------
-   21. FORM SUBMISSION
-   ----------------------------------------------------- */
+/* =====================================================
+   19. CANCEL GENERATION
+   ===================================================== */
 
-document.getElementById("generationForm").addEventListener(
-  "submit",
-  async event => {
+function cancelGeneration() {
+  if (!activeController) return;
 
-    event.preventDefault();
+  generationCancelled = true;
+  activeController.abort();
 
-    updateVideoInformation();
+  if (activePollController) activePollController.abort();
 
-    await generateVideo();
+  toast("Cancellation requested.");
+}
 
+
+/* =====================================================
+   20. FORM SUBMISSION
+   ===================================================== */
+
+document.getElementById("generationForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  updateInfo();
+  generateVideo();
+});
+
+
+/* =====================================================
+   21. HISTORY
+   ===================================================== */
+
+function renderHistory() {
+  const list = document.getElementById("historyList");
+  const history = getHistory();
+
+  document.getElementById("historyCount").textContent =
+    history.length + " saved projects";
+
+  list.replaceChildren();
+
+  if (!history.length) {
+    const empty = createEmptyState(
+      "◷",
+      "No Creations Yet",
+      "Your submitted prompts will appear here.",
+      "Start Creating",
+      ()=>navigate("studio")
+    );
+    list.appendChild(empty);
+    return;
   }
-);
+
+  history.forEach(item=>{
+    const card = document.createElement("article");
+    card.className = "history-item";
+
+    const details = document.createElement("div");
+    details.style.minWidth = "0";
+
+    const title = document.createElement("h3");
+    title.textContent = item.prompt;
+
+    const date = document.createElement("p");
+    const time = new Date(item.timestamp);
+    date.textContent = isNaN(time.getTime()) ? "Date unavailable" : time.toLocaleString();
+
+    const tags = document.createElement("div");
+    tags.className = "history-tags";
+
+    [item.style,item.aspectRatio,item.duration+" sec",item.quality,item.status].forEach(value=>{
+      const tag = document.createElement("span");
+      tag.textContent = value || "";
+      tags.appendChild(tag);
+    });
+
+    details.append(title,date,tags);
+
+    const actions = document.createElement("div");
+    actions.className = "history-actions";
+
+    const reuse = document.createElement("button");
+    reuse.className = "icon-btn";
+    reuse.textContent = "↗";
+    reuse.title = "Reuse prompt";
+    reuse.addEventListener("click",()=>{
+      promptInput.value = item.prompt;
+      document.getElementById("charCount").textContent = item.prompt.length+" / 2000";
+      document.getElementById("style").value = item.style;
+      document.getElementById("duration").value = String(item.duration);
+      document.getElementById("quality").value = item.quality;
+      selectRatio(item.aspectRatio);
+      updateInfo();
+      navigate("studio");
+      toast("Prompt restored.");
+    });
+
+    const remove = document.createElement("button");
+    remove.className = "icon-btn";
+    remove.textContent = "×";
+    remove.title = "Remove project";
+    remove.addEventListener("click",()=>{
+      saveHistory(getHistory().filter(record=>record.id!==item.id));
+      renderHistory();
+      toast("Project removed.");
+    });
+
+    actions.append(reuse);
+
+    if (item.videoUrl) {
+      const play = document.createElement("button");
+      play.className = "icon-btn";
+      play.textContent = "▶";
+      play.title = "Preview video";
+      play.addEventListener("click",()=>{
+        navigate("studio");
+        try {
+          displayVideo(item.videoUrl);
+          setStatus("Loaded from history");
+        } catch(error) {
+          toast(error.message);
+        }
+      });
+      actions.append(play);
+    }
+
+    actions.append(remove);
+    card.append(details,actions);
+    list.appendChild(card);
+  });
+}
+
+function createEmptyState(icon,title,description,buttonText,callback) {
+  const box = document.createElement("div");
+  box.className = "empty";
+
+  const symbol = document.createElement("div");
+  symbol.className = "empty-icon";
+  symbol.textContent = icon;
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = description;
+
+  const button = document.createElement("button");
+  button.className = "btn btn-primary btn-sm";
+  button.textContent = buttonText;
+  button.addEventListener("click",callback);
+
+  box.append(symbol,heading,paragraph,button);
+  return box;
+}
+
+function clearHistory() {
+  if (!getHistory().length) {
+    toast("History is already empty.");
+    return;
+  }
+
+  if (!confirm("Permanently delete all saved creation history?")) return;
+
+  try {
+    localStorage.removeItem(STORAGE.history);
+    renderHistory();
+    renderDashboard();
+    toast("History cleared.");
+  } catch {
+    toast("Unable to clear history.");
+  }
+}
 
 
-/* -----------------------------------------------------
-   22. SETTINGS MANAGEMENT
-   ----------------------------------------------------- */
+/* =====================================================
+   22. DASHBOARD
+   ===================================================== */
+
+function renderDashboard() {
+  const items = getHistory();
+
+  document.getElementById("statTotal").textContent = items.length;
+  document.getElementById("statCompleted").textContent =
+    items.filter(x=>x.status==="completed").length;
+  document.getElementById("statFailed").textContent =
+    items.filter(x=>x.status==="failed").length;
+  document.getElementById("statSaved").textContent = items.length;
+
+  const recent = document.getElementById("dashboardRecent");
+  recent.replaceChildren();
+
+  if (!items.length) {
+    recent.appendChild(createEmptyState(
+      "✦",
+      "No Projects",
+      "Your recent requests will appear here.",
+      "Create Video",
+      ()=>navigate("studio")
+    ));
+    return;
+  }
+
+  items.slice(0,4).forEach(item=>{
+    const row = document.createElement("div");
+    row.className = "project-row";
+
+    const title = document.createElement("strong");
+    title.textContent = item.prompt;
+
+    const subtitle = document.createElement("p");
+    subtitle.textContent = item.style+" · "+item.duration+" seconds · "+item.status;
+
+    row.append(title,subtitle);
+    recent.appendChild(row);
+  });
+}
+
+
+/* =====================================================
+   23. SETTINGS
+   ===================================================== */
 
 function getSettings() {
-
-  return readStorage(STORAGE.settings, {
-    theme: "dark",
-    compact: false,
-    reduceMotion: false
+  return readStorage(STORAGE.settings,{
+    theme:"dark",
+    compact:false,
+    reduceMotion:false
   });
-
 }
 
 function applySettings(settings) {
+  document.body.classList.toggle("light-theme",settings.theme==="light");
+  document.body.classList.toggle("compact-mode",!!settings.compact);
+  document.body.classList.toggle("reduce-motion",!!settings.reduceMotion);
 
-  document.body.classList.toggle(
-    "light-theme",
-    settings.theme === "light"
-  );
-
-  document.body.classList.toggle(
-    "compact-mode",
-    Boolean(settings.compact)
-  );
-
-  document.body.classList.toggle(
-    "reduce-motion",
-    Boolean(settings.reduceMotion)
-  );
-
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-
-  if (themeColor) {
-    themeColor.content =
-      settings.theme === "light" ? "#f4f4f5" : "#090909";
-  }
-
+  document.querySelector('meta[name="theme-color"]').content =
+    settings.theme==="light" ? "#f4f4f6" : "#080809";
 }
 
 function saveSettings(settings) {
-
-  if (!writeStorage(STORAGE.settings, settings)) return false;
+  if (!writeStorage(STORAGE.settings,settings)) return;
 
   applySettings(settings);
 
-  document.getElementById("preferenceMessage").textContent =
+  document.getElementById("settingsMessage").textContent =
     "✓ Preferences saved successfully.";
-
-  return true;
-
 }
 
-function syncSettingsUI() {
-
+function syncSettings() {
   const settings = getSettings();
 
   document.getElementById("themeSetting").value = settings.theme;
-
-  document.getElementById("compactSetting").checked =
-    Boolean(settings.compact);
-
-  document.getElementById("motionSetting").checked =
-    Boolean(settings.reduceMotion);
-
-}
-
-document.getElementById("themeSetting").addEventListener(
-  "change",
-  event => {
-
-    const settings = getSettings();
-
-    settings.theme = event.target.value;
-
-    saveSettings(settings);
-
-  }
-);
-
-document.getElementById("compactSetting").addEventListener(
-  "change",
-  event => {
-
-    const settings = getSettings();
-
-    settings.compact = event.target.checked;
-
-    saveSettings(settings);
-
-  }
-);
-
-document.getElementById("motionSetting").addEventListener(
-  "change",
-  event => {
-
-    const settings = getSettings();
-
-    settings.reduceMotion = event.target.checked;
-
-    saveSettings(settings);
-
-  }
-);
-
-
-/* -----------------------------------------------------
-   23. INITIALIZE APPLICATION
-   ----------------------------------------------------- */
-
-function initializeApp() {
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-  const settings = getSettings();
-
-  applySettings(settings);
-
-  syncSettingsUI();
-
-  updateVideoInformation();
+  document.getElementById("compactSetting").checked = !!settings.compact;
+  document.getElementById("motionSetting").checked = !!settings.reduceMotion;
 
   updateBackendStatus();
-
-  renderHistory();
-
-  setGenerationStatus("Waiting for prompt");
-
 }
 
-initializeApp();
+document.getElementById("themeSetting").addEventListener("change",event=>{
+  const settings = getSettings();
+  settings.theme = event.target.value;
+  saveSettings(settings);
+});
+
+document.getElementById("compactSetting").addEventListener("change",event=>{
+  const settings = getSettings();
+  settings.compact = event.target.checked;
+  saveSettings(settings);
+});
+
+document.getElementById("motionSetting").addEventListener("change",event=>{
+  const settings = getSettings();
+  settings.reduceMotion = event.target.checked;
+  saveSettings(settings);
+});
+
+function updateBackendStatus() {
+  const configured = !!window.YOU_CREATES_CONFIG.generationEndpoint.trim();
+
+  document.getElementById("backendBadge").textContent =
+    configured ? "CONFIGURED" : "NOT CONNECTED";
+
+  document.getElementById("backendDescription").textContent =
+    configured
+      ? "Generation endpoint configured. Actual availability is checked on request."
+      : "AI engine is not connected yet.";
+}
 
 
-/* -----------------------------------------------------
-   24. OPTIONAL KEYBOARD SHORTCUTS
-   ----------------------------------------------------- */
+/* =====================================================
+   24. LOCAL PROFILE
+   ===================================================== */
 
-document.addEventListener("keydown", event => {
+function getProfile() {
+  return readStorage(STORAGE.profile,{
+    name:"",
+    email:""
+  });
+}
 
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "enter"
-  ) {
+function syncProfile() {
+  const profile = getProfile();
 
-    const studio = document.getElementById("studio");
+  document.getElementById("profileName").value = profile.name;
+  document.getElementById("profileEmail").value = profile.email;
 
-    if (studio.classList.contains("active")) {
+  updateAvatar(profile.name);
+}
+
+function updateAvatar(name) {
+  const letter = name.trim().charAt(0).toUpperCase() || "Y";
+  document.getElementById("profileAvatar").textContent = letter;
+  document.querySelector(".nav-profile").textContent = letter;
+}
+
+function saveProfile() {
+  const name = document.getElementById("profileName").value.trim();
+  const email = document.getElementById("profileEmail").value.trim();
+
+  if (name.length > 50) {
+    toast("Name is too long.");
+    return;
+  }
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    toast("Please enter a valid email.");
+    return;
+  }
+
+  if (writeStorage(STORAGE.profile,{name,email})) {
+    updateAvatar(name);
+    toast("Local profile preferences saved.");
+  }
+}
+
+
+/* =====================================================
+   25. AUTHENTICATION INTERFACE
+   ===================================================== */
+
+function openAuth(mode="login") {
+  setAuthMode(mode);
+  document.getElementById("authModal").classList.add("open");
+  document.getElementById("authEmail").focus();
+}
+
+function closeAuth() {
+  document.getElementById("authModal").classList.remove("open");
+  document.getElementById("authForm").reset();
+  document.getElementById("authMessage").textContent = "";
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+
+  const registering = mode==="register";
+
+  document.getElementById("loginTab").classList.toggle("active",!registering);
+  document.getElementById("registerTab").classList.toggle("active",registering);
+  document.getElementById("nameField").classList.toggle("hidden",!registering);
+  document.getElementById("authName").required = registering;
+
+  document.getElementById("authTitle").textContent =
+    registering ? "Create Your Account." : "Welcome Back.";
+
+  document.getElementById("authDescription").textContent =
+    registering ? "Join the YOU CREATES creative workspace." : "Access your creative workspace.";
+}
+
+document.getElementById("authForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const output = document.getElementById("authMessage");
+
+  output.className = "form-message error";
+
+  output.textContent =
+    "Authentication is not connected. A secure account backend is required before sign-in or registration can work.";
+
+  toast("Authentication backend not connected.");
+});
+
+document.getElementById("authModal").addEventListener("click",event=>{
+  if (event.target.id==="authModal") closeAuth();
+});
+
+
+/* =====================================================
+   26. KEYBOARD SHORTCUTS
+   ===================================================== */
+
+document.addEventListener("keydown",event=>{
+  if (event.key==="Escape") {
+    closeAuth();
+    closeMenu();
+  }
+
+  if ((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="enter") {
+    if (document.getElementById("studio").classList.contains("active")) {
       event.preventDefault();
       document.getElementById("generationForm").requestSubmit();
     }
-
   }
-
 });
+
+
+/* =====================================================
+   27. INITIALIZE
+   ===================================================== */
+
+function initialize() {
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  applySettings(getSettings());
+  syncSettings();
+  syncProfile();
+
+  updateInfo();
+  renderHistory();
+  renderDashboard();
+
+  setStatus("Waiting for prompt");
+  setBusy(false);
+}
+
+initialize();
 
 </script>
 
